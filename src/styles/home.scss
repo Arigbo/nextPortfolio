@@ -134,28 +134,39 @@
   min-width: 0;
 }
 
+.stack3d-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
 .stack3d {
   --tilt-x: 0deg;
   --tilt-y: 0deg;
   --shift-x: 0px;
   --spread: 0; /* 0 → 1 as you scroll out of the hero (ClientHome) */
   position: relative;
-  height: clamp(340px, 46vw, 520px);
+  width: 100%;
+  height: clamp(320px, 42vw, 480px);
   perspective: 1500px;
   perspective-origin: 50% 40%;
 
-  @media (max-width: 999px) { height: clamp(300px, 80vw, 440px); }
+  @media (max-width: 999px) { height: clamp(260px, 72vw, 420px); }
 }
 
 .stack3d-scene {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
+  /* the scene's own plane sits in front of the cards pushed back in depth and
+     would swallow their clicks; only the cards take the pointer */
+  pointer-events: none;
   transform:
     translateX(var(--shift-x))
-    rotateX(calc(14deg + var(--tilt-x)))
-    rotateY(calc(-24deg + var(--tilt-y)))
-    rotateZ(3deg);
+    rotateX(calc(10deg + var(--tilt-x)))
+    rotateY(calc(-18deg + var(--tilt-y)))
+    rotateZ(2deg);
 }
 
 /* a faint "floor" glow that the cards hover over */
@@ -169,18 +180,21 @@
   pointer-events: none;
 }
 
+/* --i: 0 = furthest back … --n - 1 = front. Changing it slides a card to its new place. */
 .stack3d-card {
-  --depth: calc((var(--n) - 1 - var(--i)) * -90px);
+  --depth: calc((var(--n) - 1 - var(--i)) * -80px);
   position: absolute;
-  top: calc(2% + var(--i) * 15%);
-  left: calc(2% + var(--i) * 9%);
-  width: min(70%, 420px);
+  top: calc(2% + var(--i) * 12%);
+  left: calc(2% + var(--i) * 8%);
+  width: min(72%, 440px);
   display: flex;
   flex-direction: column;
   border-radius: 12px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
   overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
   box-shadow: 0 40px 70px -35px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
   /* scrolling away fans the cards apart in depth and height */
   transform:
@@ -188,23 +202,27 @@
     translateY(calc(var(--spread) * (var(--i) - 1.5) * 70px))
     rotateZ(calc(var(--spread) * (var(--i) - 1.5) * 5deg));
   opacity: calc(1 - var(--spread) * 0.55);
-  transition: transform 0.6s var(--ease), box-shadow 0.4s, border-color 0.3s;
-  animation: card-bob 7s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -1.6s);
+  filter: saturate(0.75) brightness(0.92);
+  transition:
+    top 0.7s var(--ease),
+    left 0.7s var(--ease),
+    transform 0.7s var(--ease),
+    filter 0.5s,
+    box-shadow 0.4s,
+    border-color 0.3s;
 
-  .stack3d.is-live &:hover {
-    transform: translateZ(calc(var(--depth) + 90px)) translateY(-14px);
+  /* cards behind: a little lift on hover says "click to bring me forward" */
+  &:not(.is-front):hover {
+    filter: none;
     border-color: var(--text);
-    box-shadow: 0 50px 90px -35px rgba(0, 0, 0, 0.6);
-    animation-play-state: paused;
-
-    .stack3d-label { opacity: 1; transform: none; }
   }
-}
 
-@keyframes card-bob {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -10px; }
+  &.is-front {
+    filter: none;
+    box-shadow: 0 50px 90px -35px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+
+    &:hover { border-color: var(--text); }
+  }
 }
 
 .stack3d-bar {
@@ -237,28 +255,89 @@
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-  }
 }
 
 .stack3d-label {
   position: absolute;
   left: 0.75rem;
   bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   padding: 0.35rem 0.65rem;
   border-radius: 7px;
   background: var(--ink);
   color: var(--ink-text);
   font-size: 0.78rem;
   font-weight: 600;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.3s, transform 0.4s var(--ease);
+  animation: label-in 0.5s var(--ease) 0.25s backwards;
+
+  i { font-size: 0.7em; transition: transform 0.25s var(--ease); }
+  &:hover i { transform: translateX(3px); }
+}
+
+@keyframes label-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* the switch: the chosen card lifts out toward you and swings to the front while
+   the old front card slides out the other way and drops to the back. These run on
+   the individual translate/rotate properties, so they stack on top of the
+   position transition above. --dir: 1 forward, -1 back */
+.stack3d-card.is-arriving {
+  animation: stack-arrive 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.stack3d-card.is-leaving {
+  animation: stack-leave 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes stack-arrive {
+  0% { translate: 0 0 0; rotate: y 0deg; }
+  40% { translate: calc(var(--dir) * 55%) -16% 180px; rotate: y calc(var(--dir) * -16deg); }
+  100% { translate: 0 0 0; rotate: y 0deg; }
+}
+
+@keyframes stack-leave {
+  0% { translate: 0 0 0; rotate: y 0deg; }
+  40% { translate: calc(var(--dir) * -48%) 10% -60px; rotate: y calc(var(--dir) * 12deg); }
+  100% { translate: 0 0 0; rotate: y 0deg; }
+}
+
+/* the stack is a drag surface: no text selection or image dragging, and on touch
+   vertical swipes still scroll the page */
+.stack3d {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  outline: none;
+  border-radius: 16px;
+
+  img { -webkit-user-drag: none; }
+
+  &:focus-visible .stack3d-card.is-front {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.stack3d-count {
+  margin-left: auto;
+  padding-left: 0.5rem;
+  font-size: 0.6rem;
+  color: var(--dim);
+}
+
+.stack3d-caption {
+  font-size: 0.72rem;
+  margin-top: -0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack3d-card { transition-duration: 0.01s; }
+  .stack3d-card.is-arriving,
+  .stack3d-card.is-leaving { animation: none; }
 }
 
 /* ── Tech marquee ── */

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useSite } from "@/components/context";
 import { allProjects, projectPath } from "@/lib/projectsData";
 import { NAV, SITE, SOCIALS } from "@/lib/site";
+import { openResume } from "@/lib/resume";
 
 /**
  * VS Code-style command palette: jump to pages and projects, or run quick
@@ -66,6 +67,14 @@ export default function CommandPalette({ open, onClose }) {
             setToast(SITE.email);
           }
         },
+      },
+      {
+        group: "Actions",
+        label: "Preview resume",
+        hint: "opens here",
+        icon: "fa-solid fa-file-lines",
+        tone: "green",
+        run: () => openResume(),
       },
       {
         group: "Actions",

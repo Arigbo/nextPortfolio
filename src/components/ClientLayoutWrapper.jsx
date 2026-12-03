@@ -9,6 +9,7 @@ import Cursor from "@/components/Cursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import Ambient from "@/components/Ambient";
 import ScrollScenes from "@/components/ScrollScenes";
+import ResumeViewer from "@/components/ResumeViewer";
 
 export default function ClientLayoutWrapper({ children }) {
   const [theme, setTheme] = useState("dark");
@@ -53,6 +54,7 @@ export default function ClientLayoutWrapper({ children }) {
         <main id="main">{children}</main>
         <Footer />
         <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+        <ResumeViewer />
         <Cursor />
       </Context.Provider>
     </body>

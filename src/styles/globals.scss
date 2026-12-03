@@ -761,3 +761,69 @@ html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
 
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ── Live site preview (components/LivePreview.jsx) ── */
+.live {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.live-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.live-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none; /* look-only: clicks and wheel go to the page around it */
+  transition: opacity 0.6s var(--ease);
+
+  .live.is-loaded & { opacity: 1; }
+}
+
+.live-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  animation: live-badge-in 0.4s var(--ease) backwards;
+
+  i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3fb950;
+    animation: live-pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes live-pulse {
+  50% { opacity: 0.35; }
+}
+
+@keyframes live-badge-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
