@@ -148,6 +148,8 @@ export const techMap = [...techStackData.frontend, ...techStackData.backend, ...
  * imageUrl: null  → card shows a "no preview yet" placeholder
  * imageSize:      intrinsic pixel size of the screenshot (for next/image)
  * repo:     "public" | "private" | null (no repository to show)
+ * livePreview: true when the live site allows being framed — cards then show the
+ *           running site (scaled down) on top of the screenshot
  * slug:     the URL segment (/projects/<slug>) — keep stable once published;
  *           old /projects/<id> URLs redirect here (see next.config.mjs)
  */
@@ -156,6 +158,7 @@ export const allProjects = [
     id: "p1",
     slug: "evolve",
     title: "Evolve Classroom",
+    shortTitle: "Evolve",
     description: "A website for Evolve, a project-based IT training programme: it presents the programme, its course catalogue and why to choose it, with an enquiry form for prospective students.",
     features: [
       "Landing page presenting the programme and its course catalogue",
@@ -168,6 +171,7 @@ export const allProjects = [
     repo: "public",
     imageUrl: "/evolve.png",
     imageSize: { width: 1351, height: 681 },
+    livePreview: true,
     techStack: ["Next.js", "React", "SCSS", "Framer Motion"],
     category: "Frontend",
   },
@@ -175,6 +179,7 @@ export const allProjects = [
     id: "p2",
     slug: "ralonick",
     title: "Ralonick Company Website",
+    shortTitle: "Ralonick",
     description: "Corporate website for Ralonick, a Nigerian construction and oil & gas services company — presenting its services (design, engineering, procurement, fabrication and repair of GRE/GRP pipe systems), company profile and projects.",
     features: [
       "Hero carousel showcasing the company's services (Swiper)",
@@ -187,6 +192,7 @@ export const allProjects = [
     repo: "public",
     imageUrl: "/ralonic.png",
     imageSize: { width: 1347, height: 680 },
+    livePreview: true,
     techStack: ["Next.js", "TypeScript", "Bootstrap", "SCSS"],
     category: "Frontend",
   },
@@ -194,6 +200,7 @@ export const allProjects = [
     id: "p3",
     slug: "carekey",
     title: "CareKey Healthcare Portal",
+    shortTitle: "CareKey",
     description: "Patient-owned health records for Nigeria: patients keep their medical history in one secure place and share it only with the doctors they choose; doctors manage their patients, access requests and medical records.",
     features: [
       "Separate patient and doctor dashboards with authentication",
@@ -207,6 +214,8 @@ export const allProjects = [
     repo: "private",
     imageUrl: "/carekey.png",
     imageSize: { width: 1366, height: 682 },
+    // the site sends X-Frame-Options: DENY, so it can't be shown in a live frame
+    livePreview: false,
     techStack: ["Next.js", "TypeScript", "Firebase", "Firebase Data Connect", "Tailwind CSS"],
     category: "Full-Stack",
   },
@@ -214,6 +223,7 @@ export const allProjects = [
     id: "p9",
     slug: "quickdriverscard",
     title: "Quick Drivers Card",
+    shortTitle: "Quick Drivers Card",
     description: "Printable driver ID cards with QR codes: anyone can scan a card to verify the driver and see the live status and history of their vehicle documents.",
     features: [
       "Dashboard for registering drivers and their vehicles",
@@ -227,6 +237,7 @@ export const allProjects = [
     repo: "public",
     imageUrl: "/quickdriverscard.png",
     imageSize: { width: 1366, height: 682 },
+    livePreview: true,
     techStack: ["Next.js", "React", "SCSS", "Framer Motion", "jsPDF"],
     category: "Frontend",
   },
@@ -234,6 +245,7 @@ export const allProjects = [
     id: "p5",
     slug: "myreport",
     title: "MyReport Performance Platform",
+    shortTitle: "MyReport",
     description: "A secure field service and student reporting application. Empowers service supervisors and academic instructors to compile, format, preview, and generate client-ready PDF performance analytics reports.",
     features: [
       "Field inspection report creation builder",
@@ -253,6 +265,7 @@ export const allProjects = [
     id: "p7",
     slug: "lodger",
     title: "Lodger Student Housing",
+    shortTitle: "Lodger",
     description: "A student-housing marketplace: students find, book and pay for rentals near campus, while landlords list properties and manage leases, tenants, maintenance and payouts.",
     features: [
       "Separate student and landlord portals — listings, bookmarks, leases, tenancy, messages and notifications",
@@ -266,6 +279,7 @@ export const allProjects = [
     repo: "public",
     imageUrl: "/lodger.png",
     imageSize: { width: 1362, height: 680 },
+    livePreview: true,
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Stripe", "Redis", "Resend", "Genkit"],
     category: "Full-Stack",
   },
@@ -273,21 +287,26 @@ export const allProjects = [
     id: "p8",
     slug: "weather-app",
     title: "Weather App",
-    description: "A weather dashboard showing current conditions, an hourly forecast and a multi-day outlook for any searched location or your current position.",
+    shortTitle: "Weather App",
+    description: "A weather app with a plain-language summary of what's coming, a 24-hour strip and a real 7-day forecast for any searched place or your location — plus weather alerts that can arrive as notifications, even with the app closed.",
     features: [
-      "Current temperature with feels-like, high and low",
-      "Scrollable 3-hourly forecast strip",
-      "Visibility, humidity, wind speed, air pressure, sunrise and sunset",
-      "Multi-day forecast",
-      "Location search and a use-my-location button"
+      "Current conditions with a plain-language headline, feels-like temperature, high and low",
+      "24-hour strip with rain chances and sunrise/sunset markers; 7-day rows that expand into day details",
+      "Detail tiles: UV, wind, humidity and dew point, precipitation, air quality, visibility and pressure",
+      "Alerts for rain, severe weather, wind, heat, cold and UV — in the app or as push notifications (Web Push, background sync)",
+      "Keyboard-friendly search, use-my-location, starred places and recent searches",
+      "Installable PWA with an offline app shell and cached forecasts; °C/°F, 12/24-hour, light and dark themes",
+      "Forecast data from Open-Meteo, so no API key ships to the browser; CI runs lint, typecheck, unit tests and build"
     ],
     link: "https://ancients-weather.vercel.app/",
     github: "https://github.com/Arigbo/weather-app",
     repo: "public",
-    imageUrl: "/weatherap.png",
-    imageSize: { width: 1366, height: 680 },
-    techStack: ["Next.js", "TypeScript", "SCSS", "Tailwind CSS", "Axios", "TanStack Query", "Jotai", "Date-fns"],
-    category: "Frontend",
+    imageUrl: "/weather-app.png",
+    imageSize: { width: 1366, height: 682 },
+    // the site sends X-Frame-Options: DENY, so it can't be shown in a live frame
+    livePreview: false,
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Jotai", "Web Push", "PWA", "Vitest"],
+    category: "Full-Stack",
   }
 ];
 

@@ -9,6 +9,8 @@ import Tilt from "@/components/Tilt";
 import ClientToolkit from "@/components/ClientToolkit";
 import { communityCategories } from "@/lib/communityData";
 import { SITE, SOCIALS, yearsExp } from "@/lib/site";
+import { openResume } from "@/lib/resume";
+import DownloadButton from "@/components/DownloadButton";
 import "@/styles/about.scss";
 
 // Add real profile URLs to `links` (e.g. { platform: "X", url: "https://x.com/..." }) and they'll render.
@@ -94,8 +96,9 @@ export default function ClientAbout() {
             </dl>
 
             <div className="intro-actions">
-              <a href={SITE.resume} download className="btn btn-primary" data-magnetic>
-                <i className="fa-solid fa-file-arrow-down" /> Download resume
+              <DownloadButton className="btn btn-primary" />
+              <a href={SITE.resume} onClick={openResume} className="btn">
+                <i className="fa-solid fa-eye" /> Preview
               </a>
               <Link href="/contact" className="btn">Get in touch</Link>
             </div>

@@ -10,6 +10,7 @@ import ScrollStatement from "@/components/ScrollStatement";
 import { gsap, ScrollTrigger, MQ } from "@/lib/gsap";
 import { allProjects, techStackData } from "@/lib/projectsData";
 import { SITE } from "@/lib/site";
+import { openResume } from "@/lib/resume";
 import "@/styles/home.scss";
 
 // The hero's 3D stack holds four cards, listed back to front (the last sits in front)
@@ -138,8 +139,8 @@ export default function ClientHome() {
             <Link href="/contact" className="btn btn-lg" data-magnetic>
               Get in touch
             </Link>
-            <a href={SITE.resume} download className="btn btn-ghost btn-lg">
-              <i className="fa-solid fa-file-arrow-down" /> Resume
+            <a href={SITE.resume} onClick={openResume} className="btn btn-ghost btn-lg">
+              <i className="fa-solid fa-file-lines" /> Resume
             </a>
           </div>
 

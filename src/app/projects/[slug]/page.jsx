@@ -1,10 +1,10 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import SplitHeading from "@/components/SplitHeading";
 import Tilt from "@/components/Tilt";
+import LivePreview from "@/components/LivePreview";
 import { NoPreview } from "@/components/ProjectCard";
 import { allProjects, techMap, projectPath } from "@/lib/projectsData";
 import { SITE } from "@/lib/site";
@@ -129,15 +129,20 @@ export default async function ProjectDetailsPage({ params }) {
                   </span>
                 )}
               </div>
-              {project.link ? (
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="browser-view" aria-label={`Open ${project.title} live site`}>
-                  <Image src={project.imageUrl} alt={`${project.title} screenshot`} width={project.imageSize.width} height={project.imageSize.height} sizes="(min-width: 1180px) 1140px, 100vw" priority />
-                </a>
-              ) : (
-                <div className="browser-view">
-                  <Image src={project.imageUrl} alt={`${project.title} screenshot`} width={project.imageSize.width} height={project.imageSize.height} sizes="(min-width: 1180px) 1140px, 100vw" priority />
-                </div>
-              )}
+              {/* the running site when it allows framing, over its screenshot */}
+              <div className="browser-view" style={{ aspectRatio: `${project.imageSize.width} / ${project.imageSize.height}` }}>
+                <LivePreview
+                  project={project}
+                  alt={`${project.title} screenshot`}
+                  sizes="(min-width: 1180px) 1140px, 100vw"
+                  priority
+                />
+                {project.link && (
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="browser-open" aria-label={`Open ${project.title} live site`}>
+                    <span>Open live site <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></span>
+                  </a>
+                )}
+              </div>
             </Tilt>
           </div>
         </Reveal>

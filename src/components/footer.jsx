@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 import { NAV, SITE, SOCIALS } from "@/lib/site";
+import { openResume } from "@/lib/resume";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -66,8 +67,8 @@ export default function Footer() {
 
         <div className="footer-col">
           <p className="footer-col-title">// resources</p>
-          <a href={SITE.resume} download className="footer-link">
-            <i className="fa-solid fa-file-arrow-down" aria-hidden="true" /> Download CV
+          <a href={SITE.resume} onClick={openResume} className="footer-link">
+            <i className="fa-solid fa-file-lines" aria-hidden="true" /> Resume
           </a>
           <Link href="/about#community" className="footer-link">
             <i className="fa-solid fa-users" aria-hidden="true" /> Community

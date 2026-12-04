@@ -91,11 +91,7 @@
   overflow: hidden;
   background: var(--surface-2);
 
-  img {
-    width: 100%;
-    height: auto;
-    transition: transform 0.7s var(--ease);
-  }
+  .live-shot { transition: transform 0.7s var(--ease); }
 
   &::after {
     content: "";
@@ -107,7 +103,38 @@
   }
 }
 
-a.browser-view:hover img { transform: scale(1.012); }
+.browser-view:hover .live-shot { transform: scale(1.012); }
+
+/* whole preview opens the live site; a chip says so on hover */
+.browser-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 1rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--ink-text);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.25s, transform 0.35s var(--ease);
+  }
+
+  &:hover span,
+  &:focus-visible span { opacity: 1; transform: none; }
+
+  i { font-size: 0.7em; }
+}
 
 .no-preview-lg {
   min-height: 260px;
