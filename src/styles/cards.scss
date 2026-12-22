@@ -13,6 +13,12 @@
 
 .project-grid-item { display: flex; }
 
+/* filtered out (Projects page keeps every card in the DOM for GSAP Flip) */
+.project-grid-item[hidden] { display: none; }
+
+/* while Flip moves a card, its reveal transition must not fight the tween */
+.project-grid-item.is-flipping { transition: none !important; }
+
 .pcard {
   width: 100%;
   display: flex;
@@ -34,6 +40,15 @@
 
   /* touch / reduced motion: a simple lift instead of the 3D tilt */
   &:not(.tilt-on):hover { transform: translateY(-4px); }
+}
+
+/* the cursor spotlight layer (CardSpotlight) fills the card and lays out its content */
+.pcard > .card-spot {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: inherit;
 }
 
 .pcard-bar {

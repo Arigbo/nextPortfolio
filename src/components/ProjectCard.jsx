@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Tilt from "@/components/Tilt";
+import CardSpotlight from "@/components/CardSpotlight";
 import { projectPath } from "@/lib/projectsData";
 
 /** Placeholder shown where a project has no real screenshot yet */
@@ -22,6 +23,7 @@ export default function ProjectCard({ project, priority = false }) {
 
   return (
     <Tilt as={Link} href={projectPath(project)} className="pcard" data-cursor="View" max={5}>
+      <CardSpotlight>
       <div className="pcard-bar">
         <i className="fa-solid fa-folder" aria-hidden="true" />
         <span className="pcard-path">{project.slug}/</span>
@@ -59,6 +61,7 @@ export default function ProjectCard({ project, priority = false }) {
           open <span className="dim">--details</span> <i className="fa-solid fa-arrow-right" aria-hidden="true" />
         </span>
       </div>
+      </CardSpotlight>
     </Tilt>
   );
 }

@@ -2,9 +2,11 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Flip } from "gsap/Flip";
+import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 
 // Register once, client-side only
-if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger, Flip, ScrambleTextPlugin);
 
 /** Media conditions shared by every scroll scene */
 export const MQ = {
@@ -13,4 +15,4 @@ export const MQ = {
   mobile: "(max-width: 899px) and (prefers-reduced-motion: no-preference)",
 };
 
-export { gsap, ScrollTrigger };
+export { gsap, ScrollTrigger, Flip };

@@ -7,13 +7,16 @@ import SplitHeading from "@/components/SplitHeading";
 import HeroStack from "@/components/HeroStack";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import ScrollStatement from "@/components/ScrollStatement";
+import HeroDots from "@/components/HeroDots";
+import CountUp from "@/components/CountUp";
+import VariableProximity from "@/components/reactbits/VariableProximity";
 import { gsap, ScrollTrigger, MQ } from "@/lib/gsap";
 import { allProjects, techStackData } from "@/lib/projectsData";
 import { SITE } from "@/lib/site";
 import { openResume } from "@/lib/resume";
 import "@/styles/home.scss";
 
-// The hero's 3D stack holds four cards, listed back to front (the last sits in front)
+// The hero's 3D stack holds four cards; the first starts at the front
 const HERO_STACK = ["evolve", "quickdriverscard", "carekey", "lodger"];
 
 // What the projects on this site actually are — the hero cycles through them
@@ -57,6 +60,7 @@ export default function ClientHome() {
   const showcase = allProjects.filter((p) => p.link && p.imageUrl);
   const totalTech = techStackData.frontend.length + techStackData.backend.length + techStackData.extra.length;
   const home = useRef(null);
+  const title = useRef(null);
 
   // Scroll scenes: hero exit + marquee that reacts to scroll speed
   useEffect(() => {
@@ -101,6 +105,8 @@ export default function ClientHome() {
   return (
     <div className="home" ref={home}>
       {/* ═══════════ HERO ═══════════ */}
+      <div className="hero-stage">
+      <HeroDots />
       <section className="hero container" aria-label="Introduction">
         <div className="hero-copy">
           <p className="hero-kicker line" style={{ "--d": 0 }}>
@@ -109,12 +115,23 @@ export default function ClientHome() {
             <span>{SITE.location}</span>
           </p>
 
-          <h1 className="hero-title">
+          {/* letters near the cursor grow heavier (React Bits VariableProximity on Geist's weight axis) */}
+          <h1 className="hero-title" ref={title}>
             {SITE.name.split(" ").map((word, i) => (
               <React.Fragment key={word}>
                 {i > 0 && " "}
                 <span className="hero-word-mask">
-                  <span className="hero-word" style={{ "--w": i }}>{word}</span>
+                  <span className="hero-word" style={{ "--w": i }}>
+                    <VariableProximity
+                      label={word}
+                      fromFontVariationSettings="'wght' 600"
+                      toFontVariationSettings="'wght' 860"
+                      containerRef={title}
+                      radius={120}
+                      falloff="gaussian"
+                      smoothing={0.25}
+                    />
+                  </span>
                 </span>
               </React.Fragment>
             ))}
@@ -145,9 +162,9 @@ export default function ClientHome() {
           </div>
 
           <dl className="hero-stats line" style={{ "--d": 6 }}>
-            <div><dt>Projects</dt><dd>{allProjects.length}</dd></div>
-            <div><dt>Live in production</dt><dd>{showcase.length}</dd></div>
-            <div><dt>Building since</dt><dd>{SITE.startYear}</dd></div>
+            <div><dt>Projects</dt><dd><CountUp to={allProjects.length} delay={1.1} /></dd></div>
+            <div><dt>Live in production</dt><dd><CountUp to={showcase.length} delay={1.2} /></dd></div>
+            <div><dt>Building since</dt><dd><CountUp to={SITE.startYear} from={SITE.startYear - 12} delay={1.3} duration={1.9} /></dd></div>
           </dl>
         </div>
 
@@ -155,6 +172,7 @@ export default function ClientHome() {
           <HeroStack projects={HERO_STACK.map((slug) => showcase.find((p) => p.slug === slug)).filter(Boolean)} />
         </div>
       </section>
+      </div>
 
       {/* ═══════════ STATEMENT ═══════════ */}
       <section className="section container statement-section" aria-label="What I do">

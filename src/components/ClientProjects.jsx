@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Reveal from "@/components/Reveal";
 import SplitHeading from "@/components/SplitHeading";
 import ProjectCard from "@/components/ProjectCard";
 import { allProjects } from "@/lib/projectsData";
-import { gsap } from "@/lib/gsap";
+import { gsap, Flip } from "@/lib/gsap";
 import "@/styles/projects.scss";
 
 const FILTERS = [
@@ -14,25 +14,87 @@ const FILTERS = [
   { value: "Frontend", flag: "--frontend" },
 ];
 
+const matches = (p, filter, search) => {
+  const q = search.trim().toLowerCase();
+  const matchCat = filter === "All" || p.category === filter;
+  const matchSearch =
+    !q ||
+    p.title.toLowerCase().includes(q) ||
+    p.description.toLowerCase().includes(q) ||
+    p.techStack.some((t) => t.toLowerCase().includes(q));
+  return matchCat && matchSearch;
+};
+
 export default function ClientProjects() {
   const [filter, setFilter] = useState("All");
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(""); // applied search
+  const [query, setQuery] = useState(""); // what's in the box (updates instantly)
+  const grid = useRef(null);
+  const flipState = useRef(null);
+  const pending = useRef(null);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return allProjects.filter((p) => {
-      const matchCat = filter === "All" || p.category === filter;
-      const matchSearch =
-        !q ||
-        p.title.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
-        p.techStack.some((t) => t.toLowerCase().includes(q));
-      return matchCat && matchSearch;
+  const filtered = useMemo(() => allProjects.filter((p) => matches(p, filter, search)), [filter, search]);
+  const shown = useMemo(() => new Set(filtered.map((p) => p.id)), [filtered]);
+
+  /*
+   * GSAP Flip, in two beats: cards that no longer match fade out where they
+   * stand; then every card's position is recorded, the filter applies, and the
+   * remaining cards glide from their old spots to their new ones while newcomers
+   * fade in. Keeping leavers in the layout until they're gone means nothing jumps.
+   */
+  const apply = (nextFilter, nextSearch) => {
+    const items = grid.current ? [...grid.current.querySelectorAll(".project-grid-item")] : [];
+    const commit = () => {
+      if (items.length) flipState.current = Flip.getState(items);
+      setFilter(nextFilter);
+      setSearch(nextSearch);
+    };
+    pending.current?.kill();
+    if (!items.length || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setFilter(nextFilter);
+      setSearch(nextSearch);
+      return;
+    }
+    const leaving = items.filter((el) => !el.hidden && !matches(allProjects.find((p) => p.id === el.dataset.id), nextFilter, nextSearch));
+    if (!leaving.length) return commit();
+    pending.current = gsap.to(leaving, {
+      opacity: 0,
+      scale: 0.94,
+      duration: 0.22,
+      ease: "power2.in",
+      // a newer keystroke/click took over: put these back as they were
+      onInterrupt: () => gsap.set(leaving, { clearProps: "opacity,transform" }),
+      onComplete: () => {
+        gsap.set(leaving, { clearProps: "opacity,transform" });
+        commit();
+      },
+    });
+  };
+  const changeFilter = (value) => apply(value, search);
+  const changeSearch = (value) => {
+    setQuery(value);
+    apply(filter, value);
+  };
+  const clearAll = () => {
+    setQuery("");
+    apply("All", "");
+  };
+
+  useLayoutEffect(() => {
+    const state = flipState.current;
+    if (!state) return;
+    flipState.current = null;
+    Flip.from(state, {
+      targets: grid.current.querySelectorAll(".project-grid-item:not([hidden])"),
+      duration: 0.6,
+      ease: "power3.inOut",
+      toggleClass: "is-flipping",
+      onEnter: (els) =>
+        gsap.fromTo(els, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, delay: 0.12, clearProps: "opacity,transform" }),
     });
   }, [filter, search]);
 
   // Three-column layout on wide screens: columns drift at different speeds while scrolling
-  const grid = useRef(null);
   useEffect(() => {
     if (!grid.current) return;
     const mm = gsap.matchMedia();
@@ -78,14 +140,14 @@ export default function ClientProjects() {
           </span>
           <input
             type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            value={query}
+            onChange={(e) => changeSearch(e.target.value)}
             placeholder='"title, tech or keyword"'
             aria-label="Search projects"
             spellCheck={false}
           />
-          {search && (
-            <button className="grep-clear" onClick={() => setSearch("")} aria-label="Clear search">
+          {query && (
+            <button className="grep-clear" onClick={() => changeSearch("")} aria-label="Clear search">
               <i className="fa-solid fa-xmark" />
             </button>
           )}
@@ -96,7 +158,7 @@ export default function ClientProjects() {
             <button
               key={f.value}
               className={`flag ${filter === f.value ? "active" : ""}`}
-              onClick={() => setFilter(f.value)}
+              onClick={() => changeFilter(f.value)}
               aria-pressed={filter === f.value}
             >
               {f.flag} <span className="flag-count">{countFor(f.value)}</span>
@@ -110,18 +172,21 @@ export default function ClientProjects() {
         {search && <span className="dim"> for "{search}"</span>}
       </p>
 
-      {filtered.length > 0 ? (
-        // keyed by the query so the matching cards animate back in after each filter/search
-        <div className="project-grid" key={`${filter}|${search}`} ref={grid}>
-          {filtered.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 3) * 80} className="project-grid-item">
-              <div className="drift" data-col={i % 3}>
+      {/* every card stays in the DOM (filtered-out ones are hidden) so Flip can animate them */}
+      <div className="project-grid" ref={grid}>
+        {allProjects.map((p, i) => {
+          const col = filtered.findIndex((f) => f.id === p.id) % 3;
+          return (
+            <Reveal key={p.id} delay={(i % 3) * 80} className="project-grid-item" hidden={!shown.has(p.id)} data-id={p.id}>
+              <div className="drift" data-col={col < 0 ? 0 : col}>
                 <ProjectCard project={p} />
               </div>
             </Reveal>
-          ))}
-        </div>
-      ) : (
+          );
+        })}
+      </div>
+
+      {filtered.length === 0 && (
         <div className="window empty-state">
           <div className="window-bar">
             <span className="dots"><i /><i /><i /></span>
@@ -132,7 +197,7 @@ export default function ClientProjects() {
               <span className="tk-prompt">❯</span> grep -i "{search}" ./projects{"\n"}
               <span className="err">grep: no matches found</span>
             </p>
-            <button className="btn" onClick={() => { setSearch(""); setFilter("All"); }}>
+            <button className="btn" onClick={clearAll}>
               <i className="fa-solid fa-rotate-left" /> Clear filters
             </button>
           </div>

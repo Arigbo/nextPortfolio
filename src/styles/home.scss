@@ -3,6 +3,27 @@
    ============================================================ */
 
 /* ── Hero ── */
+/* hero + its living dot field (components/HeroDots.jsx) */
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* fade into the page's static dot grid at the edges */
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 35%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 35%, transparent 80%);
+  animation: rv-dots-in 1.2s ease 0.2s backwards;
+}
+
+@keyframes rv-dots-in {
+  from { opacity: 0; }
+}
+
 .hero {
   min-height: min(860px, 100svh);
   display: grid;
