@@ -827,3 +827,87 @@ html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
 @keyframes live-badge-in {
   from { opacity: 0; transform: translateY(-4px); }
 }
+
+
+/* ── Cursor spotlight on windows and panels (components/WindowSpotlight.jsx) ── */
+@media (hover: hover) and (pointer: fine) {
+  .window,
+  .social,
+  .pager-link {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, -400px), color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    &:hover::after { opacity: 1; }
+  }
+}
+
+/* ── Dot field behind a page's heading (components/HeroDots.jsx, variant "page") ── */
+.page.has-dots {
+  position: relative;
+  z-index: 0; /* keeps the field behind this page's content, above the page backdrop */
+}
+
+.page-dots {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(620px, 85vh);
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 35% 32%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 70% at 35% 32%, #000 20%, transparent 75%);
+  animation: page-dots-in 1.2s ease 0.3s backwards;
+}
+
+@keyframes page-dots-in {
+  from { opacity: 0; }
+}
+
+/* ── Text decoded with GSAP ScrambleText (data-decode, see ScrollScenes.jsx) ── */
+.decode-char { color: var(--accent); opacity: 0.7; }
+
+/* ── Checklists that tick themselves off while scrolling (data-ticks) ── */
+[data-ticks].ticks-on .md-box {
+  background: transparent;
+  transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
+
+  i { transform: scale(0) rotate(-30deg); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+}
+
+[data-ticks].ticks-on li.is-ticked .md-box {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+
+  i { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-dots { display: none; }
+}
+
+/* ── 404 ── */
+.nf-code {
+  font-size: clamp(6rem, 24vw, 15rem);
+  font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: var(--text-bright);
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+  user-select: none;
+  animation: page-in 0.9s var(--ease) 0.1s backwards;
+}
+
+.not-found .page-dots {
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000 25%, transparent 75%);
+}

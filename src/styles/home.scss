@@ -413,7 +413,14 @@
   i { color: var(--dim); font-size: 0.9rem; }
 
   &:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+
+  /* GSAP owns the transform in dock mode (ClientHome.jsx) */
+  .marquee-wrap.is-dock & { transition: border-color 0.2s; }
+  .marquee-wrap.is-dock &:hover { transform: none; border-color: var(--accent-line); }
 }
+
+/* room for the dock's rising chips */
+.marquee-wrap.is-dock { padding-block: 0.75rem; margin-block: -0.75rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-word { transform: none; }

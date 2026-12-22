@@ -10,6 +10,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Ambient from "@/components/Ambient";
 import ScrollScenes from "@/components/ScrollScenes";
 import ResumeViewer from "@/components/ResumeViewer";
+import WindowSpotlight from "@/components/WindowSpotlight";
 
 export default function ClientLayoutWrapper({ children }) {
   const [theme, setTheme] = useState("dark");
@@ -55,6 +56,7 @@ export default function ClientLayoutWrapper({ children }) {
         <Footer />
         <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
         <ResumeViewer />
+        <WindowSpotlight />
         <Cursor />
       </Context.Provider>
     </body>

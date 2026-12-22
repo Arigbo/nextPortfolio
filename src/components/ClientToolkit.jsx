@@ -1,9 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { allProjects, techMap, projectPath } from "@/lib/projectsData";
+import { gsap } from "@/lib/gsap";
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const TOOL_DESCRIPTIONS = {
   "Next.js": "Production-grade React framework for server-side rendering, static site generation, and building fast full-stack applications.",
@@ -55,6 +58,32 @@ export default function ClientToolkit({ toolkit }) {
   const [active, setActive] = useState(toolkit[0]);
   const used = projectsUsing(active);
   const logo = techMap[active.toLowerCase()];
+  const items = useRef(null);
+  const marker = useRef(null);
+  const name = useRef(null);
+  const moved = useRef(false);
+
+  // One highlight glides between tools (GSAP) instead of each button lighting up on its own
+  useIsoLayoutEffect(() => {
+    const place = (instant) => {
+      const btn = items.current?.querySelector(".tool.active");
+      if (!btn || !marker.current) return;
+      const props = { x: btn.offsetLeft, y: btn.offsetTop, width: btn.offsetWidth, height: btn.offsetHeight, opacity: 1 };
+      if (instant || matchMedia("(prefers-reduced-motion: reduce)").matches) gsap.set(marker.current, props);
+      else gsap.to(marker.current, { ...props, duration: 0.45, ease: "power3.out", overwrite: true });
+    };
+    place(!moved.current);
+    moved.current = true;
+    const onResize = () => place(true);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [active]);
+
+  // …and the man page's NAME decodes to the new tool
+  useEffect(() => {
+    if (!moved.current || !name.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(name.current, { scrambleText: { text: " ", chars: "" } }, { duration: 0.5, ease: "none", scrambleText: { text: active, chars: "01<>/{}[]_-=+*", speed: 0.9 } });
+  }, [active]);
 
   return (
     <div className="toolkit">
@@ -64,7 +93,8 @@ export default function ClientToolkit({ toolkit }) {
           <span className="window-title" style={{ textAlign: "left" }}>ls ./toolkit</span>
           <span className="window-meta">{toolkit.length}</span>
         </div>
-        <div className="window-body toolkit-items" role="listbox" aria-label="Tools">
+        <div className="window-body toolkit-items has-marker" role="listbox" aria-label="Tools" ref={items}>
+          <span className="tool-marker" ref={marker} aria-hidden="true" />
           {toolkit.map((t, i) => {
             const count = projectsUsing(t).length;
             const src = techMap[t.toLowerCase()];
@@ -98,7 +128,7 @@ export default function ClientToolkit({ toolkit }) {
           <p className="man-section">NAME</p>
           <p className="man-text man-name">
             {logo && <img src={logo} alt="" width={22} height={22} />}
-            <strong>{active}</strong> <span className="dim">— {TOOL_CATEGORIES[active] ?? "Tool"}</span>
+            <strong ref={name}>{active}</strong> <span className="dim">— {TOOL_CATEGORIES[active] ?? "Tool"}</span>
           </p>
 
           <p className="man-section">DESCRIPTION</p>

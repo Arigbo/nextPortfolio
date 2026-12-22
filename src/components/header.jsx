@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useSite } from "@/components/context";
 import Logo from "@/components/Logo";
 import { NAV, SITE, isActive } from "@/lib/site";
+import { gsap } from "@/lib/gsap";
 
 export default function Header() {
   const pathname = usePathname();
@@ -14,6 +15,30 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [isMac, setIsMac] = useState(false);
   const progress = useRef(null);
+  const tabs = useRef(null);
+  const marker = useRef(null);
+
+  // One underline that glides to the current tab (GSAP), and previews the tab under the pointer
+  const moveMarker = (el, instant = false) => {
+    const m = marker.current;
+    if (!m) return;
+    if (!el) return gsap.to(m, { opacity: 0, duration: 0.2 });
+    const props = { x: el.offsetLeft, width: el.offsetWidth, opacity: 1 };
+    if (instant || matchMedia("(prefers-reduced-motion: reduce)").matches) gsap.set(m, props);
+    else gsap.to(m, { ...props, duration: 0.55, ease: "power3.out", overwrite: true });
+  };
+  const toCurrent = (instant) => moveMarker(tabs.current?.querySelector(".tab.active"), instant);
+
+  useEffect(() => {
+    const first = !marker.current?.dataset.ready;
+    if (marker.current) marker.current.dataset.ready = "1";
+    toCurrent(first);
+    const onResize = () => toCurrent(true);
+    window.addEventListener("resize", onResize);
+    document.fonts?.ready.then(() => toCurrent(true));
+    return () => window.removeEventListener("resize", onResize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -49,13 +74,17 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="tabs" aria-label="Main">
+        <nav className="tabs has-marker" aria-label="Main" ref={tabs} onMouseLeave={() => toCurrent()}>
+          <span className="tabs-marker" ref={marker} aria-hidden="true" />
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={`tab ${isActive(pathname, item.href) ? "active" : ""}`}
               aria-current={isActive(pathname, item.href) ? "page" : undefined}
+              onMouseEnter={(e) => moveMarker(e.currentTarget)}
+              onFocus={(e) => moveMarker(e.currentTarget)}
+              onBlur={() => toCurrent()}
             >
               <i className={`${item.icon} tone-${item.tone}`} aria-hidden="true" />
               {item.file}

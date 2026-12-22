@@ -4,6 +4,8 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "re
 import Reveal from "@/components/Reveal";
 import SplitHeading from "@/components/SplitHeading";
 import ProjectCard from "@/components/ProjectCard";
+import HeroDots from "@/components/HeroDots";
+import CountUp from "@/components/CountUp";
 import { allProjects } from "@/lib/projectsData";
 import { gsap, Flip } from "@/lib/gsap";
 import "@/styles/projects.scss";
@@ -117,7 +119,8 @@ export default function ClientProjects() {
     value === "All" ? allProjects.length : allProjects.filter((p) => p.category === value).length;
 
   return (
-    <div className="page container projects-page">
+    <div className="page container projects-page has-dots">
+      <HeroDots variant="page" />
       <Reveal className="cmd-head">
         <div>
           <p className="cmd-line"><span className="tk-prompt">❯</span>ls -la ./projects</p>
@@ -128,7 +131,7 @@ export default function ClientProjects() {
           </p>
         </div>
         <p className="projects-total mono">
-          <span className="dim">total</span> <span className="bright">{allProjects.length}</span>
+          <span className="dim">total</span> <CountUp className="bright" to={allProjects.length} delay={0.5} duration={1.2} />
         </p>
       </Reveal>
 

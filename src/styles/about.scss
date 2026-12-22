@@ -135,6 +135,42 @@
   .graph-item:last-child & { background: var(--accent); }
 }
 
+/* scroll-scrubbed journey (ClientAbout.jsx): an accent rail fills each segment */
+.graph-item::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 0.7rem;
+  bottom: -0.3rem;
+  width: 2px;
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(var(--fill, 0));
+  display: none;
+}
+
+.graph.is-scrubbed {
+  .graph-item::after { display: block; }
+  .graph-item:last-child::after { display: none; }
+
+  .graph-node {
+    border-color: var(--border-strong);
+    box-shadow: none;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 180ms + 200ms), border-color 0.35s, box-shadow 0.35s, background 0.35s;
+  }
+  .graph-item:last-child .graph-node { background: var(--surface); }
+
+  .graph-title,
+  .graph-desc { opacity: 0.45; transition: opacity 0.4s; }
+
+  .graph-item.is-reached {
+    .graph-node { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .graph-title,
+    .graph-desc { opacity: 1; }
+  }
+  .graph-item:last-child.is-reached .graph-node { background: var(--accent); }
+}
+
 .graph-head {
   font-size: 0.8rem;
   color: var(--dim);
@@ -162,6 +198,7 @@
 }
 
 .toolkit-items {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.35rem;
@@ -205,6 +242,24 @@
 
     .tool-count { color: var(--accent); }
   }
+}
+
+/* the gliding highlight (ClientToolkit.jsx) */
+.tool-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  pointer-events: none;
+}
+
+.toolkit-items.has-marker .tool {
+  position: relative; /* above the marker */
+
+  &.active { background: transparent; border-color: transparent; }
 }
 
 .man {

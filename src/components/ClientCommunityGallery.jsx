@@ -1,11 +1,14 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SplitHeading from "@/components/SplitHeading";
 import Tilt from "@/components/Tilt";
+import { gsap, ScrollTrigger, MQ } from "@/lib/gsap";
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /* ─────────────────────────────────────────────────────────────
    Constants
@@ -68,11 +71,11 @@ function MasonryImage({ photo, index, onOpen }) {
       max={4}
       data-cursor={status === "loaded" ? "Open" : undefined}
       className={`masonry-item ${status === "loaded" ? "clickable is-loaded" : ""}`}
-      onClick={() => status === "loaded" && onOpen(photo, index)}
+      onClick={(e) => status === "loaded" && onOpen(photo, index, e.currentTarget)}
       role={status === "loaded" ? "button" : undefined}
       tabIndex={status === "loaded" ? 0 : undefined}
       aria-label={status === "loaded" ? `View photo: ${photo.caption}` : undefined}
-      onKeyDown={(e) => e.key === "Enter" && status === "loaded" && onOpen(photo, index)}
+      onKeyDown={(e) => e.key === "Enter" && status === "loaded" && onOpen(photo, index, e.currentTarget)}
     >
       {isPending && (
         <div className="masonry-skeleton" aria-hidden="true">
@@ -126,6 +129,29 @@ export default function ClientCommunityGallery({ category }) {
   const [activePhoto, setActivePhoto] = useState(null);
   const [photoIndex,  setPhotoIndex]  = useState(0);
   const filmStripRef = useRef(null);
+  const masonryRef = useRef(null);
+  const lightboxImg = useRef(null);
+  const flipFrom = useRef(null);
+
+  /* Photos unveil in staggered waves as they scroll into view (GSAP ScrollTrigger.batch) */
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MQ.motion, () => {
+      const fresh = gsap.utils.toArray(".masonry-item:not([data-in])", masonryRef.current);
+      if (!fresh.length) return;
+      gsap.set(fresh, { opacity: 0, clipPath: "inset(14% 0% 0% 0% round 12px)" });
+      ScrollTrigger.batch(fresh, {
+        start: "top 94%",
+        once: true,
+        onEnter: (batch) => {
+          batch.forEach((el) => (el.dataset.in = "1"));
+          gsap.to(batch, { opacity: 1, clipPath: "inset(0% 0% 0% 0% round 12px)", duration: 0.8, stagger: 0.08, ease: "power3.out", clearProps: "clipPath,opacity" });
+        },
+      });
+      ScrollTrigger.refresh();
+    });
+    return () => mm.revert();
+  }, [visibleCount, category.id]);
 
   /* Reset on category change */
   useEffect(() => {
@@ -157,10 +183,37 @@ export default function ClientCommunityGallery({ category }) {
     if (thumb) thumb.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
   }, [photoIndex, activePhoto]);
 
-  const openLightbox = useCallback((photo, index) => {
+  const openLightbox = useCallback((photo, index, from) => {
+    // remember where the thumbnail is, so the viewer can grow out of it
+    const thumb = from?.querySelector("img");
+    flipFrom.current = thumb ? { rect: thumb.getBoundingClientRect(), src: thumb.currentSrc } : null;
     setActivePhoto(photo);
     setPhotoIndex(index);
   }, []);
+
+  /* Opening: the photo flies from its thumbnail to the viewer (a FLIP tween) */
+  useIsoLayoutEffect(() => {
+    const flip = flipFrom.current;
+    const img = lightboxImg.current;
+    flipFrom.current = null;
+    if (!flip || !img || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = img.closest(".lightbox");
+    box?.classList.add("is-flip-open"); // no zoom/fade entrance on the stage while flipping
+    img.classList.add("is-flip");
+    // the (cached) thumbnail shows through until the full-size photo arrives
+    img.style.backgroundImage = `url("${flip.src}")`;
+    const from = flip.rect;
+    const to = img.getBoundingClientRect();
+    if (!to.width || !to.height) return;
+    gsap.fromTo(
+      img,
+      { x: from.left - to.left, y: from.top - to.top, scaleX: from.width / to.width, scaleY: from.height / to.height, transformOrigin: "0 0" },
+      {
+        x: 0, y: 0, scaleX: 1, scaleY: 1, duration: 0.6, ease: "power3.inOut", clearProps: "transform,transformOrigin",
+        onComplete: () => { img.classList.remove("is-flip"); box?.classList.remove("is-flip-open"); },
+      }
+    );
+  }, [activePhoto]);
 
   const closeLightbox = () => setActivePhoto(null);
 
@@ -202,7 +255,7 @@ export default function ClientCommunityGallery({ category }) {
       </div>
 
       {/* ═══ Masonry grid ═══ */}
-      <div className="masonry">
+      <div className="masonry" ref={masonryRef}>
         {visiblePhotos.map((photo, index) => (
           <MasonryImage
             key={`${category.id}-${index}`}
@@ -249,7 +302,7 @@ export default function ClientCommunityGallery({ category }) {
           </button>
 
           <figure className="lightbox-stage" onClick={(e) => e.stopPropagation()}>
-            <Image key={photoIndex} src={activePhoto.url} alt={activePhoto.caption} width={activePhoto.width} height={activePhoto.height} sizes="100vw" className="lightbox-img" priority />
+            <Image key={photoIndex} ref={lightboxImg} style={{ width: `min(100%, calc((100vh - 230px) * ${activePhoto.width / activePhoto.height}))`, aspectRatio: `${activePhoto.width} / ${activePhoto.height}` }} src={activePhoto.url} alt={activePhoto.caption} width={activePhoto.width} height={activePhoto.height} sizes="100vw" className="lightbox-img" priority />
             <figcaption className="lightbox-caption">
               <span className="tag">{activePhoto.tag}</span>
               <p>{activePhoto.caption}</p>

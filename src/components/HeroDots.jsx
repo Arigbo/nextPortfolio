@@ -4,19 +4,23 @@ import { useEffect, useState } from "react";
 import DotGrid from "@/components/reactbits/DotGrid";
 import { useSite } from "@/components/context";
 
-// DotGrid takes hex colours: the faint dot and the accent each theme uses
 const COLORS = {
   dark: { base: "#2b2e34", active: "#8cc3a4" },
   light: { base: "#d3d3ce", active: "#3b7a5b" },
 };
 
+// "hero": the home intro. "page": a quieter field behind each page's heading.
+const VARIANTS = {
+  hero: { className: "hero-dots", dotSize: 3, gap: 21, proximity: 130, strength: 0.9, shockRadius: 300, shockStrength: 3.5, swell: 0.7, stretch: 0.45, glow: 0.35 },
+  page: { className: "page-dots", dotSize: 2.5, gap: 22, proximity: 110, strength: 0.75, shockRadius: 240, shockStrength: 2.6, swell: 0.55, stretch: 0.4, glow: 0.25 },
+};
+
 /**
- * The hero's living dot field (React Bits DotGrid): dots ripple away from the
- * cursor and a click sends a shockwave through them. It fades out at the edges
- * into the page's static dot grid, so the two read as one surface.
- * Skipped on phones/tablets (no hover, and it saves battery) — the static grid shows there.
+ * A field of dots that swell and light up around the cursor and ripple on
+ * click (React Bits DotGrid). Mouse/trackpad devices only: on touch screens it
+ * would just cost battery.
  */
-export default function HeroDots() {
+export default function HeroDots({ variant = "hero" }) {
   const { theme } = useSite();
   const [on, setOn] = useState(false);
 
@@ -30,23 +34,11 @@ export default function HeroDots() {
 
   if (!on) return null;
   const c = COLORS[theme] ?? COLORS.dark;
+  const { className, ...v } = VARIANTS[variant] ?? VARIANTS.hero;
 
   return (
-    <div className="hero-dots" aria-hidden="true">
-      <DotGrid
-        dotSize={3}
-        gap={21}
-        baseColor={c.base}
-        activeColor={c.active}
-        proximity={130}
-        strength={0.9}
-        returnDuration={0.9}
-        shockRadius={300}
-        shockStrength={3.5}
-        swell={0.7}
-        stretch={0.45}
-        glow={0.35}
-      />
+    <div className={className} aria-hidden="true">
+      <DotGrid {...v} baseColor={c.base} activeColor={c.active} returnDuration={0.9} />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
@@ -11,6 +11,9 @@ import { communityCategories } from "@/lib/communityData";
 import { SITE, SOCIALS, yearsExp } from "@/lib/site";
 import { openResume } from "@/lib/resume";
 import DownloadButton from "@/components/DownloadButton";
+import HeroDots from "@/components/HeroDots";
+import CardSpotlight from "@/components/CardSpotlight";
+import { gsap, MQ } from "@/lib/gsap";
 import "@/styles/about.scss";
 
 // Add real profile URLs to `links` (e.g. { platform: "X", url: "https://x.com/..." }) and they'll render.
@@ -48,8 +51,41 @@ const FACTS = [
 const shortHash = (year, i) => `${(parseInt(year, 10) * 7919 + i * 104729).toString(16).slice(-7)}`;
 
 export default function ClientAbout() {
+  const graph = useRef(null);
+
+  // Journey: the git graph's rail fills as you scroll, lighting each commit as it's reached
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MQ.motion, () => {
+      const list = graph.current;
+      list.classList.add("is-scrubbed");
+      list.querySelectorAll(".graph-item").forEach((item) => {
+        gsap.fromTo(
+          item,
+          { "--fill": 0 },
+          {
+            "--fill": 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 62%",
+              end: "bottom 62%",
+              scrub: 0.4,
+              // stays lit once passed; only scrolling back above it turns it off
+              onEnter: () => item.classList.add("is-reached"),
+              onLeaveBack: () => item.classList.remove("is-reached"),
+            },
+          }
+        );
+      });
+      return () => list.classList.remove("is-scrubbed");
+    });
+    return () => mm.revert();
+  }, []);
+
   return (
-    <div className="page container about">
+    <div className="page container about has-dots">
+      <HeroDots variant="page" />
       {/* ═══════════ INTRO ═══════════ */}
       <Reveal className="cmd-head">
         <div>
@@ -84,11 +120,11 @@ export default function ClientAbout() {
                   <dt className="tk-key">{f.key}:</dt>
                   <dd>
                     {f.href ? (
-                      <a href={f.href} className="fact-link" {...(f.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                      <a href={f.href} className="fact-link" data-decode {...(f.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                         {f.value}
                       </a>
                     ) : (
-                      <span className="tk-str">{f.value}</span>
+                      <span className="tk-str" data-decode>{f.value}</span>
                     )}
                   </dd>
                 </div>
@@ -132,12 +168,12 @@ export default function ClientAbout() {
         </Reveal>
 
         <Reveal className="window">
-          <ol className="window-body graph">
+          <ol className="window-body graph" ref={graph}>
             {timelineEvents.map((ev, i) => (
               <li key={ev.year} className="graph-item stagger-item" style={{ "--i": i }}>
                 <span className="graph-node" aria-hidden="true" />
                 <p className="graph-head mono">
-                  <span className="tk-str">{shortHash(ev.year, i)}</span>{" "}
+                  <span className="tk-str" data-decode>{shortHash(ev.year, i)}</span>{" "}
                   <span className="graph-tag">(tag: <span className="accent">{ev.year}</span>)</span>
                 </p>
                 <h3 className="graph-title">{ev.title}</h3>
@@ -179,6 +215,7 @@ export default function ClientAbout() {
           {communityCategories.map((cat, i) => (
             <Reveal key={cat.id} delay={(i % 3) * 80} className="project-grid-item">
               <Tilt as={Link} href={`/community/${cat.id}`} className="dir-card" data-cursor="Open" max={5}>
+                <CardSpotlight>
                 <div className="pcard-bar">
                   <i className="fa-solid fa-folder" aria-hidden="true" />
                   <span className="pcard-path">{cat.id}/</span>
@@ -192,6 +229,7 @@ export default function ClientAbout() {
                   <p>{cat.description}</p>
                   <span className="pcard-cta">open gallery <i className="fa-solid fa-arrow-right" aria-hidden="true" /></span>
                 </div>
+                </CardSpotlight>
               </Tilt>
             </Reveal>
           ))}
@@ -213,7 +251,7 @@ export default function ClientAbout() {
               <div className="window-body">
                 <p className="code">
                   <span className="tk-punc">- </span><span className="tk-key">name</span><span className="tk-punc">: </span>
-                  <span className="tk-str">{c.name}</span>
+                  <span className="tk-str" data-decode>{c.name}</span>
                 </p>
                 {c.links.length > 0 && (
                   <>

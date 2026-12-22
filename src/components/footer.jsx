@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 import { NAV, SITE, SOCIALS } from "@/lib/site";
 import { openResume } from "@/lib/resume";
+import ProximityText from "@/components/ProximityText";
 
 // Back to the top: a long, eased Lenis glide (native smooth scroll without it)
 const toTop = (e) => {
@@ -29,10 +30,10 @@ export default function Footer() {
             </div>
             <div className="window-body footer-cta-body">
               <div>
-                <p className="footer-cta-cmd">
+                <p className="footer-cta-cmd" data-scramble-line>
                   <span className="tk-prompt">❯</span> echo <span className="tk-str">"have a project in mind?"</span>
                 </p>
-                <h2 className="footer-cta-title">Let's build something great together.</h2>
+                <ProximityText as="h2" className="footer-cta-title" text="Let's build something great together." />
               </div>
               <Link href="/contact" className="btn btn-primary" data-magnetic>
                 Get in touch <i className="fa-solid fa-arrow-right" />
