@@ -6,6 +6,14 @@ import Logo from "@/components/Logo";
 import { NAV, SITE, SOCIALS } from "@/lib/site";
 import { openResume } from "@/lib/resume";
 
+// Back to the top: a long, eased Lenis glide (native smooth scroll without it)
+const toTop = (e) => {
+  e.preventDefault();
+  const lenis = window.__lenis;
+  if (lenis) lenis.scrollTo(0, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) });
+  else window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+};
+
 export default function Footer() {
   const pathname = usePathname();
 
@@ -87,7 +95,7 @@ export default function Footer() {
           <div className="status-right">
             <span className="sb-item">© {new Date().getFullYear()} {SITE.name}</span>
             <span className="sb-item sb-hide-sm">UTF-8</span>
-            <a href="#top" className="sb-item sb-link" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }); }}>
+            <a href="#top" className="sb-item sb-link" onClick={toTop}>
               <i className="fa-solid fa-arrow-up" aria-hidden="true" /> top
             </a>
           </div>
