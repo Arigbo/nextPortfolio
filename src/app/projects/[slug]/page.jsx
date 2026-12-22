@@ -5,6 +5,8 @@ import Reveal from "@/components/Reveal";
 import SplitHeading from "@/components/SplitHeading";
 import Tilt from "@/components/Tilt";
 import LivePreview from "@/components/LivePreview";
+import HeroDots from "@/components/HeroDots";
+import CountUp from "@/components/CountUp";
 import { NoPreview } from "@/components/ProjectCard";
 import { allProjects, techMap, projectPath } from "@/lib/projectsData";
 import { SITE } from "@/lib/site";
@@ -75,7 +77,8 @@ export default async function ProjectDetailsPage({ params }) {
   const host = project.link ? project.link.replace(/^https?:\/\//, "").replace(/\/$/, "") : null;
 
   return (
-    <div className="page container detail">
+    <div className="page container detail has-dots">
+      <HeroDots variant="page" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(projectJsonLd(project)) }} />
 
       {/* ── Header ── */}
@@ -92,7 +95,7 @@ export default async function ProjectDetailsPage({ params }) {
         <div className="detail-meta">
           <span className={`status ${live ? "live" : "wip"}`}>{live ? "live" : "not publicly deployed"}</span>
           <span className="detail-meta-item"><i className="fa-solid fa-layer-group" /> {project.category}</span>
-          <span className="detail-meta-item"><i className="fa-solid fa-cubes" /> {project.techStack.length} technologies</span>
+          <span className="detail-meta-item"><i className="fa-solid fa-cubes" /> <CountUp to={project.techStack.length} duration={1.2} delay={0.4} /> technologies</span>
         </div>
 
         <div className="detail-actions">
@@ -168,7 +171,7 @@ export default async function ProjectDetailsPage({ params }) {
             <p className="md-p">{project.description}</p>
 
             <h2 className="md-h"><span className="md-hash">##</span> Features</h2>
-            <ul className="md-checklist">
+            <ul className="md-checklist" data-ticks>
               {project.features.map((f, i) => (
                 <li key={f} className="stagger-item" style={{ "--i": i }}>
                   <span className="md-box" aria-hidden="true"><i className="fa-solid fa-check" /></span>
@@ -195,7 +198,7 @@ export default async function ProjectDetailsPage({ params }) {
                     ) : (
                       <i className="fa-solid fa-cube" aria-hidden="true" />
                     )}
-                    <span className="tk-str">"{t}"</span>
+                    <span className="tk-str" data-decode>{`"${t}"`}</span>
                   </li>
                 ))}
               </ul>

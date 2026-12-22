@@ -99,6 +99,60 @@ export default function ClientHome() {
       };
     });
 
+    // Stack chips act like a dock: the ones nearest the pointer rise and grow,
+    // and the rows slow down while you're looking
+    mm.add(`${MQ.desktop} and (hover: hover) and (pointer: fine)`, () => {
+      const wrap = root.querySelector(".marquee-wrap");
+      const loops = gsap.getTweensOf(gsap.utils.toArray(".marquee", root));
+      const chips = gsap.utils.toArray(".tech-chip", wrap);
+      const quick = (c, prop) => gsap.quickTo(c, prop, { duration: 0.4, ease: "power3.out" });
+      const to = chips.map((c) => {
+        const sx = quick(c, "scaleX");
+        const sy = quick(c, "scaleY");
+        return { s: (v) => (sx(v), sy(v)), y: quick(c, "y") };
+      });
+      const pointer = { x: 0, y: 0, in: false };
+      const RANGE = 170;
+      const tick = () => {
+        chips.forEach((c, i) => {
+          const r = c.getBoundingClientRect();
+          if (r.right < -50 || r.left > innerWidth + 50) return;
+          const d = Math.hypot(r.left + r.width / 2 - pointer.x, r.top + r.height / 2 - pointer.y);
+          const k = pointer.in ? Math.max(0, 1 - d / RANGE) : 0;
+          const e = k * k * (3 - 2 * k);
+          to[i].s(1 + 0.16 * e);
+          to[i].y(-7 * e);
+        });
+      };
+      const move = (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      };
+      const enter = (e) => {
+        move(e);
+        pointer.in = true;
+        gsap.ticker.add(tick);
+        gsap.to(loops, { timeScale: 0.3, duration: 0.6, overwrite: true });
+      };
+      const leave = () => {
+        pointer.in = false;
+        tick();
+        gsap.ticker.remove(tick);
+        gsap.to(loops, { timeScale: 1, duration: 0.8, overwrite: true });
+      };
+      wrap.classList.add("is-dock");
+      wrap.addEventListener("pointerenter", enter);
+      wrap.addEventListener("pointermove", move, { passive: true });
+      wrap.addEventListener("pointerleave", leave);
+      return () => {
+        gsap.ticker.remove(tick);
+        wrap.classList.remove("is-dock");
+        wrap.removeEventListener("pointerenter", enter);
+        wrap.removeEventListener("pointermove", move);
+        wrap.removeEventListener("pointerleave", leave);
+      };
+    });
+
     return () => mm.revert();
   }, []);
 
@@ -116,11 +170,11 @@ export default function ClientHome() {
           </p>
 
           {/* letters near the cursor grow heavier (React Bits VariableProximity on Geist's weight axis) */}
-          <h1 className="hero-title" ref={title}>
+          <h1 className="hero-title" ref={title} aria-label={SITE.name}>
             {SITE.name.split(" ").map((word, i) => (
               <React.Fragment key={word}>
                 {i > 0 && " "}
-                <span className="hero-word-mask">
+                <span className="hero-word-mask" aria-hidden="true">
                   <span className="hero-word" style={{ "--w": i }}>
                     <VariableProximity
                       label={word}

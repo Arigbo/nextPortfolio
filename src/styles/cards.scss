@@ -43,7 +43,8 @@
 }
 
 /* the cursor spotlight layer (CardSpotlight) fills the card and lays out its content */
-.pcard > .card-spot {
+.pcard > .card-spot,
+.dir-card > .card-spot {
   flex: 1;
   display: flex;
   flex-direction: column;

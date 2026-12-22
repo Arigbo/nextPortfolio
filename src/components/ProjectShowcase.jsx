@@ -32,8 +32,17 @@ export default function ProjectShowcase({ projects }) {
       gsap.set(screens.slice(1), { autoAlpha: 0, rotateX: 28, yPercent: 35, z: -260 });
       gsap.set(copies.slice(1), { autoAlpha: 0, y: 40 });
 
+      // each project's title decodes as its slide takes over (GSAP ScrambleText)
+      const titles = slides.map((s) => s.querySelector(".showcase-title"));
+      let shown = 0;
       const setProgress = (p) => {
         const active = Math.min(n - 1, Math.round(p * (n - 1)));
+        if (active !== shown) {
+          shown = active;
+          const t = titles[active];
+          const text = t.dataset.text ?? (t.dataset.text = t.textContent);
+          gsap.to(t, { duration: 0.8, ease: "none", overwrite: true, scrambleText: { text, chars: "01<>/{}[]_-=+*", revealDelay: 0.1, speed: 0.8 } });
+        }
         bars.current.forEach((b, i) => b?.classList.toggle("is-active", i === active));
         el.style.setProperty("--progress", p);
       };
