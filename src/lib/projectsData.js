@@ -276,7 +276,7 @@ export const allProjects = [
     repo: "public",
     imageUrl: "/lodger-home.webp",
     imageSize: { width: 1366, height: 682 },
-    livePreview: false,
+    livePreview: true,
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Stripe", "Redis", "Resend", "Gemini"],
     category: "Full-Stack",
   },
