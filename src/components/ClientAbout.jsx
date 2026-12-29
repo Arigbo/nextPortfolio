@@ -26,16 +26,16 @@ const communities = [
 
 const timelineEvents = [
   { year: "2022", title: "Started Developing", desc: "Joined GitHub on 9 May 2022 and pushed my first repositories, starting with HTML and CSS." },
-  { year: "2022", title: "First Production App", desc: "Shipped my first real-world full-stack application — a school management system handling 400+ students." },
-  { year: "2023", title: "Firebase & Cloud", desc: "Dived deep into Firebase ecosystem — Firestore, Auth, Cloud Functions — building SaaS dashboards for clients." },
-  { year: "2024", title: "Open Source & Payments", desc: "Contributed to open source, integrated Stripe and Paystack pipelines, adopted Redis caching for high-traffic APIs." },
+  { year: "2022", title: "Internship at Ububa Technology", desc: "My first team project: building the website for Ralonick, a construction and oil & gas services company." },
+  { year: "2023", title: "Learning by Building", desc: "Built a portfolio in plain HTML, CSS and JavaScript, then longer practice projects with SCSS." },
+  { year: "2024", title: "Solo Websites", desc: "Built the Harishi Wine and Ancients websites, and the waitlist page for Lodger." },
   { year: "2025", title: "TypeScript & Next.js", desc: "Started Lodger, a student-housing marketplace, and built Evolve, Quick Drivers Card and an installable weather app." },
-  { year: "2026", title: "Technical Lead", desc: "Leading Agunwami Enterprise's staff platform and its email product, and mentoring three engineers." },
+  { year: "2026", title: "Frontend Engineer, then Technical Lead", desc: "Worked on SkillsBridge at Omegtric Technologies. Now leading Agunwami Enterprise's staff platform and its email product, and mentoring three engineers." },
 ];
 
 const toolkit = [
   "Next.js", "React", "Node.js", "Firebase", "Supabase", "PostgreSQL",
-  "MongoDB", "Redis", "TypeScript", "Stripe", "Paystack", "Resend",
+  "MongoDB", "Redis", "TypeScript", "Stripe", "Resend",
   "Tailwind CSS", "SCSS", "Docker", "Git", "REST APIs", "GraphQL",
 ];
 
@@ -58,14 +58,35 @@ const experience = [
     tags: ["next.js", "typescript", "firebase", "livekit", "hono", "postgres"],
   },
   {
-    role: "Full-Stack Developer",
-    org: "Independent and client work",
-    dates: "2022 – present",
+    role: "Frontend Engineer",
+    org: "Omegtric Technologies (SkillsBridge)",
+    href: "https://www.omegtric.com",
+    dates: "2026",
     points: [
-      "Shipped six web products to production, including platforms with separate portals and permissions for each type of user.",
-      "Built APIs with Node.js and connected payments, maps, email and push notifications.",
+      "Built admin pages for SkillsBridge, an online learning platform for institutions, and connected them to its API.",
+      "Worked in a team with code reviews, a task board and weekly stand-ups, and made the pages work on phones.",
     ],
-    tags: ["react", "next.js", "node.js", "stripe", "mongodb"],
+    tags: ["next.js", "typescript", "tailwind css", "redux toolkit", "tanstack query"],
+  },
+  {
+    role: "Solo Developer",
+    org: "My own products",
+    dates: "2023 – present",
+    points: [
+      "Designed, built and launched five live products as the only developer: Lodger, CareKey, Quick Drivers Card, Evolve and a weather app.",
+      "Lodger lets students find and pay for housing through Stripe. CareKey lets patients choose which doctors see their records. The weather app works offline and sends alerts.",
+    ],
+    tags: ["next.js", "typescript", "firebase", "stripe", "redis", "vitest"],
+  },
+  {
+    role: "Frontend Developer Intern",
+    org: "Ububa Technology",
+    href: "https://ububa.org",
+    dates: "2022",
+    points: [
+      "Built parts of the home, about and project pages of the Ralonick company website, working in a team on GitHub.",
+    ],
+    tags: ["next.js", "typescript", "scss"],
   },
 ];
 

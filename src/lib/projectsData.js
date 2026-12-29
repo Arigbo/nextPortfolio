@@ -120,10 +120,6 @@ export const techStackData = {
       name: "Stripe",
       logo: "https://cdn.worldvectorlogo.com/logos/stripe-4.svg",
     },
-    {
-      name: "Paystack",
-      logo: "https://placehold.co/100x100/09a5db/ffffff?text=Paystack",
-    },
   ],
 };
 
@@ -270,7 +266,7 @@ export const allProjects = [
     features: [
       "Separate student and landlord portals — listings, bookmarks, leases, tenancy, messages and notifications",
       "Stripe payments and Stripe Connect payouts for landlords, with webhooks",
-      "AI-generated listing descriptions and image moderation (Genkit + Gemini)",
+      "AI image checks on listing photos (Gemini)",
       "Property locations on interactive maps (Leaflet)",
       "Rate limiting with Upstash Redis and transactional email via Resend"
     ],
@@ -280,7 +276,7 @@ export const allProjects = [
     imageUrl: "/lodger.png",
     imageSize: { width: 1362, height: 680 },
     livePreview: true,
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Stripe", "Redis", "Resend", "Genkit"],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Stripe", "Redis", "Resend", "Gemini"],
     category: "Full-Stack",
   },
   {
