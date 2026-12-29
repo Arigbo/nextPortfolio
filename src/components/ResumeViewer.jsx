@@ -73,7 +73,7 @@ export default function ResumeViewer() {
           <span className="dots" aria-hidden="true"><i /><i /><i /></span>
           <p id="resume-title" className="resume-name mono">
             <i className="fa-solid fa-file-pdf" aria-hidden="true" /> Resume.pdf
-            <span className="dim"> · {RESUME.pages.length} pages</span>
+            <span className="dim"> · {RESUME.pages.length} {RESUME.pages.length === 1 ? "page" : "pages"}</span>
           </p>
           <div className="resume-actions">
             <a href={RESUME.file} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm resume-newtab">

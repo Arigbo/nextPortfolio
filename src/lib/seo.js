@@ -52,6 +52,7 @@ export function siteJsonLd() {
         url: SITE.url,
         image: absoluteUrl("/graduation.jpg"),
         jobTitle: "Full-Stack Software Engineer",
+        worksFor: { "@type": "Organization", name: "Agunwami Enterprise", url: "https://agunwamienterprise.com" },
         address: { "@type": "PostalAddress", addressRegion: "Rivers State", addressCountry: "NG" },
         sameAs: SOCIALS.filter((s) => s.href.startsWith("https://") && !s.href.includes("wa.me")).map((s) => s.href.split("?")[0]),
         knowsAbout: ["Next.js", "React", "TypeScript", "Node.js", "Firebase", "Stripe", "Tailwind CSS", "SCSS"],

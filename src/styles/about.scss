@@ -18,6 +18,11 @@
   color: var(--text);
 }
 
+.bio + .bio { margin-top: -0.75rem; }
+.bio-hire { color: var(--text-bright); font-weight: 500; }
+
+.about-open { margin-top: 1rem; font-size: 0.8rem; white-space: normal; }
+
 .facts {
   display: grid;
   gap: 0.45rem;
@@ -76,7 +81,7 @@
   font-size: 0.78rem;
 }
 
-/* ── git graph timeline ── */
+/* ── Work story: a git graph with one chapter per job ── */
 .graph {
   list-style: none;
   display: flex;
@@ -85,10 +90,13 @@
 
 .graph-item {
   position: relative;
-  padding: 0 0 2rem 2.25rem;
+  padding: 0 0 4.5rem 2rem;
 
-  /* vertical rail */
-  &::before {
+  @media (min-width: 640px) { padding: 0 0 6rem 3rem; }
+
+  /* the rail, and the accent rail that fills as you scroll (ClientAbout.jsx) */
+  &::before,
+  &::after {
     content: "";
     position: absolute;
     left: 7px;
@@ -98,32 +106,23 @@
     background: var(--border-strong);
   }
 
+  &::after {
+    display: none;
+    background: var(--accent);
+    transform-origin: top;
+    transform: scaleY(var(--fill, 0));
+  }
+
   &:last-child {
     padding-bottom: 0;
-    &::before { display: none; }
+    &::before,
+    &::after { display: none; }
   }
-
-  /* the rail "draws" downward and each node pops in, in sequence */
-  .reveal &::before {
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 0.9s var(--ease);
-    transition-delay: calc(var(--i) * 180ms + 350ms);
-  }
-
-  .reveal.is-in &::before { transform: scaleY(1); }
 }
-
-.reveal .graph-node {
-  transform: scale(0);
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transition-delay: calc(var(--i) * 180ms + 200ms);
-}
-
-.reveal.is-in .graph-node { transform: scale(1); }
 
 .graph-node {
   position: absolute;
+  z-index: 1;
   left: 0;
   top: 0.32rem;
   width: 16px;
@@ -132,221 +131,176 @@
   background: var(--surface);
   border: 2px solid var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
-
-  .graph-item:last-child & { background: var(--accent); }
-}
-
-/* scroll-scrubbed journey (ClientAbout.jsx): an accent rail fills each segment */
-.graph-item::after {
-  content: "";
-  position: absolute;
-  left: 7px;
-  top: 0.7rem;
-  bottom: -0.3rem;
-  width: 2px;
-  background: var(--accent);
-  transform-origin: top;
-  transform: scaleY(var(--fill, 0));
-  display: none;
 }
 
 .graph.is-scrubbed {
-  .graph-item::after { display: block; }
-  .graph-item:last-child::after { display: none; }
+  .graph-item:not(:last-child)::after { display: block; }
 
   .graph-node {
     border-color: var(--border-strong);
     box-shadow: none;
-    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 180ms + 200ms), border-color 0.35s, box-shadow 0.35s, background 0.35s;
+    transition: border-color 0.35s, box-shadow 0.35s, background 0.35s;
   }
-  .graph-item:last-child .graph-node { background: var(--surface); }
 
-  .graph-title,
-  .graph-desc { opacity: 0.45; transition: opacity 0.4s; }
-
-  .graph-item.is-reached {
-    .graph-node { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-    .graph-title,
-    .graph-desc { opacity: 1; }
+  .graph-item.is-reached .graph-node {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
   }
-  .graph-item:last-child.is-reached .graph-node { background: var(--accent); }
 }
 
-.graph-head {
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+
+  @media (min-width: 1000px) {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+.chapter-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+
+  .status { margin-top: 0.5rem; }
+}
+
+.chapter-dates {
   font-size: 0.8rem;
+  line-height: 1.75rem;
   color: var(--dim);
 }
 
-.graph-title {
-  margin: 0.2rem 0 0.35rem;
-  font-size: 1.05rem;
+.chapter-role {
+  font-weight: 700;
+  color: var(--text-bright);
 }
 
-.graph-desc {
-  max-width: 42.5rem;
+.chapter-org { font-size: 0.95rem; }
+
+.chapter-title {
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+  line-height: 1.2;
+}
+
+.chapter-text {
+  max-width: 44rem;
   color: var(--text);
-  font-size: 0.95rem;
+  line-height: 1.75;
+
+  & + & { margin-top: 0.9rem; }
 }
 
-/* ── Toolkit / man page ── */
-.toolkit {
+.shots {
+  list-style: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
+  gap: 1rem;
+  margin-top: 1.75rem;
 
-  @media (min-width: 900px) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  @media (min-width: 640px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-.toolkit-items {
+.shots.shots-one { max-width: 27rem; grid-template-columns: minmax(0, 1fr); }
+
+.shot {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.25s, transform 0.35s var(--ease), box-shadow 0.35s;
+
+  &:hover { border-color: var(--accent-line); }
+}
+
+.shot-img {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.35rem;
-  padding: 0.75rem;
+  display: block;
+  aspect-ratio: 2 / 1;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
 
-  @media (min-width: 560px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (min-width: 900px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  img { object-fit: cover; object-position: top left; }
 }
 
-.tool {
+.shot-name {
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.55rem 0.65rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  text-align: left;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-bright);
+
+  i { font-size: 0.7rem; color: var(--accent); }
+}
+
+.chapter-tools {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.15rem;
+  margin-top: 1.5rem;
   font-family: var(--mono);
   font-size: 0.8rem;
   color: var(--text);
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
 
-  img { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
-  i { width: 16px; font-size: 0.75rem; color: var(--dim); }
-  span:not(.tool-count) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-  .tool-count {
-    font-size: 0.68rem;
-    padding: 0 0.35rem;
-    border-radius: 4px;
-    background: var(--surface-2);
-    color: var(--dim);
-  }
-
-  &:hover { background: var(--surface-2); }
-
-  &.active {
-    background: var(--accent-soft);
-    border-color: var(--accent-line);
-    color: var(--text-bright);
-
-    .tool-count { color: var(--accent); }
-  }
+  li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  img { width: 16px; height: 16px; object-fit: contain; }
 }
 
-/* the gliding highlight (ClientToolkit.jsx) */
-.tool-marker {
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
-  pointer-events: none;
+/* ── What I can do ── */
+.skill-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+
+  @media (min-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 1000px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-.toolkit-items.has-marker .tool {
-  position: relative; /* above the marker */
-
-  &.active { background: transparent; border-color: transparent; }
-}
-
-.man {
-  @media (min-width: 900px) {
-    position: sticky;
-    top: calc(var(--header-h) + 1.5rem);
-  }
-}
-
-/* each tool's page slides in when the selection changes */
-.man-swap {
-  animation: man-in 0.45s var(--ease);
-}
-
-@keyframes man-in {
-  from { opacity: 0; transform: translateX(10px); }
-}
-
-.man-body {
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  min-height: 20rem;
-}
-
-.man-section {
-  font-weight: 800;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  color: var(--text-bright);
-  margin-bottom: 0.4rem;
-}
-
-.man-text {
-  padding-left: 1.5rem;
-  margin-bottom: 1.4rem;
-  color: var(--text);
-  font-family: var(--sans);
-  font-size: 0.95rem;
-
-  &:last-child { margin-bottom: 0; }
-}
-
-.man-name {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  font-family: var(--mono);
-
-  img { width: 22px; height: 22px; object-fit: contain; }
-  strong { color: var(--text-bright); }
-}
-
-.man-projects {
-  list-style: none;
+.skill {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  font-family: var(--mono);
-  font-size: 0.82rem;
 }
 
-.man-project {
+.skill-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.35rem 1.4rem;
+}
+
+.skill-title {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 0.6rem;
-  margin-left: -0.6rem;
-  border-radius: var(--radius-sm);
-  transition: background 0.15s;
+  gap: 0.65rem;
+  font-size: 1.05rem;
 
-  > i:first-child { color: var(--yellow); font-size: 0.75rem; }
-  span:nth-child(2) { color: var(--text-bright); }
-  .dim { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  i { width: 1.25rem; text-align: center; font-size: 0.95rem; color: var(--accent); }
+}
 
-  .man-arrow {
-    margin-left: auto;
-    font-size: 0.7rem;
-    color: var(--dim);
-    transition: transform 0.2s var(--ease), color 0.2s;
-  }
+.skill-text {
+  color: var(--text);
+  font-size: 0.95rem;
+}
 
-  &:hover {
-    background: var(--accent-soft);
-    .man-arrow { color: var(--accent); transform: translateX(3px); }
-  }
+/* the proof line sits at the bottom, level across a row */
+.skill-proof {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.8rem;
 }
 
 /* ── Community directories ── */
@@ -407,26 +361,4 @@
   }
 
   p { font-size: 0.88rem; color: var(--dim); }
-}
-
-/* ── Memberships ── */
-.member-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-
-  @media (min-width: 560px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 1000px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-.member .window-body { padding: 1.15rem 1.25rem; }
-
-.member-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.5rem;
-  padding-left: 1rem;
-
-  .icon-btn { width: 32px; height: 32px; font-size: 0.8rem; }
 }

@@ -228,28 +228,6 @@ export default function ClientHome() {
       </section>
       </div>
 
-      {/* ═══════════ STATEMENT ═══════════ */}
-      <section className="section container statement-section" aria-label="What I do">
-        <p className="cmd-line mono"><span className="tk-prompt">❯</span> cat ./intro.txt</p>
-        <ScrollStatement text="I build products end to end — from the database to the last pixel — for students, patients, learners and the businesses that serve them." />
-      </section>
-
-      {/* ═══════════ FEATURED PROJECTS (pinned 3D showcase) ═══════════ */}
-      <section className="section" id="projects">
-        <Reveal className="cmd-head container">
-          <div>
-            <p className="cmd-line"><span className="tk-prompt">❯</span>ls ./projects --featured</p>
-            <SplitHeading text="Featured projects" />
-            <p className="cmd-sub">A few systems I've designed and shipped. Open any one for the full case study.</p>
-          </div>
-          <Link href="/projects" className="text-link">
-            All projects <i className="fa-solid fa-arrow-right" />
-          </Link>
-        </Reveal>
-
-        <ProjectShowcase projects={showcase} />
-      </section>
-
       {/* ═══════════ STACK ═══════════ */}
       <section className="section container" id="stack">
         <Reveal className="cmd-head">
@@ -258,8 +236,8 @@ export default function ClientHome() {
             <SplitHeading text="My stack" />
             <p className="cmd-sub">The languages, frameworks and infrastructure I build with day to day.</p>
           </div>
-          <Link href="/about#toolkit" className="text-link">
-            Full toolkit <i className="fa-solid fa-arrow-right" />
+          <Link href="/about#skills" className="text-link">
+            What I can do <i className="fa-solid fa-arrow-right" />
           </Link>
         </Reveal>
 
@@ -287,6 +265,28 @@ export default function ClientHome() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* ═══════════ STATEMENT ═══════════ */}
+      <section className="section container statement-section" aria-label="What I do">
+        <p className="cmd-line mono"><span className="tk-prompt">❯</span> cat ./intro.txt</p>
+        <ScrollStatement text="I build products end to end — from the database to the last pixel — for students, patients, learners and the businesses that serve them." />
+      </section>
+
+      {/* ═══════════ FEATURED PROJECTS (pinned 3D showcase) ═══════════ */}
+      <section className="section" id="projects">
+        <Reveal className="cmd-head container">
+          <div>
+            <p className="cmd-line"><span className="tk-prompt">❯</span>ls ./projects --featured</p>
+            <SplitHeading text="Featured projects" />
+            <p className="cmd-sub">A few systems I've designed and shipped. Open any one for the full case study.</p>
+          </div>
+          <Link href="/projects" className="text-link">
+            All projects <i className="fa-solid fa-arrow-right" />
+          </Link>
+        </Reveal>
+
+        <ProjectShowcase projects={showcase} />
       </section>
     </div>
   );
