@@ -50,7 +50,7 @@ export function siteJsonLd() {
         "@id": `${SITE.url}/#person`,
         name: SITE.name,
         url: SITE.url,
-        image: absoluteUrl("/graduation.jpg"),
+        image: absoluteUrl("/jesse-devfest.webp"),
         jobTitle: "Full-Stack Software Engineer",
         worksFor: { "@type": "Organization", name: "Agunwami Enterprise", url: "https://agunwamienterprise.com" },
         address: { "@type": "PostalAddress", addressRegion: "Rivers State", addressCountry: "NG" },

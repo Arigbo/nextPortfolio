@@ -153,7 +153,7 @@ export default async function ProjectDetailsPage({ params }) {
         <Reveal className="window browser" delay={100}>
           <div className="window-bar">
             <span className="dots"><i /><i /><i /></span>
-            <span className="window-title">preview</span>
+            <span className="window-title">{project.title}</span>
           </div>
           <NoPreview project={project} className="no-preview-lg" />
         </Reveal>

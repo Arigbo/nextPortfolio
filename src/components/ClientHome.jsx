@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SplitHeading from "@/components/SplitHeading";
+import Tilt from "@/components/Tilt";
 import HeroStack from "@/components/HeroStack";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import ScrollStatement from "@/components/ScrollStatement";
@@ -269,8 +271,20 @@ export default function ClientHome() {
 
       {/* ═══════════ STATEMENT ═══════════ */}
       <section className="section container statement-section" aria-label="What I do">
-        <p className="cmd-line mono"><span className="tk-prompt">❯</span> cat ./intro.txt</p>
-        <ScrollStatement text="I build products end to end — from the database to the last pixel — for students, patients, learners and the businesses that serve them." />
+        <div>
+          <p className="cmd-line mono"><span className="tk-prompt">❯</span> cat ./intro.txt</p>
+          <ScrollStatement text="I build products end to end — from the database to the last pixel — for students, patients, learners and the businesses that serve them." />
+        </div>
+        <Reveal className="home-photo">
+          <Tilt max={6}>
+            <Link href="/about" className="home-photo-card">
+              <span className="home-photo-frame">
+                <Image src="/jesse-devfest.webp" alt="Arigbo Jesse at DevFest Port Harcourt 2025" width={1000} height={1250} sizes="(min-width: 1000px) 340px, (min-width: 520px) 380px, 100vw" />
+              </span>
+              <span className="home-photo-label">More about me <i className="fa-solid fa-arrow-right" aria-hidden="true" /></span>
+            </Link>
+          </Tilt>
+        </Reveal>
       </section>
 
       {/* ═══════════ FEATURED PROJECTS (pinned 3D showcase) ═══════════ */}
