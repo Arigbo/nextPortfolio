@@ -6,8 +6,8 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SplitHeading from "@/components/SplitHeading";
 import Tilt from "@/components/Tilt";
-import ClientToolkit from "@/components/ClientToolkit";
 import { communityCategories } from "@/lib/communityData";
+import { techMap } from "@/lib/projectsData";
 import { SITE, SOCIALS, yearsExp } from "@/lib/site";
 import { openResume } from "@/lib/resume";
 import DownloadButton from "@/components/DownloadButton";
@@ -24,69 +24,130 @@ const communities = [
   { name: "Codex",         links: [] },
 ];
 
-const timelineEvents = [
-  { year: "2022", title: "Started Developing", desc: "Joined GitHub on 9 May 2022 and pushed my first repositories, starting with HTML and CSS." },
-  { year: "2022", title: "Internship at Ububa Technology", desc: "My first team project: building the website for Ralonick, a construction and oil & gas services company." },
-  { year: "2023", title: "Learning by Building", desc: "Built a portfolio in plain HTML, CSS and JavaScript, then longer practice projects with SCSS." },
-  { year: "2024", title: "Solo Websites", desc: "Built the Harishi Wine and Ancients websites, and the waitlist page for Lodger." },
-  { year: "2025", title: "TypeScript & Next.js", desc: "Started Lodger, a student-housing marketplace, and built Evolve, Quick Drivers Card and an installable weather app." },
-  { year: "2026", title: "Frontend Engineer, then Technical Lead", desc: "Worked on SkillsBridge at Omegtric Technologies. Now leading Agunwami Enterprise's staff platform and its email product, and mentoring three engineers." },
-];
-
-const toolkit = [
-  "Next.js", "React", "Node.js", "Firebase", "Supabase", "PostgreSQL",
-  "MongoDB", "Redis", "TypeScript", "Stripe", "Resend",
-  "Tailwind CSS", "SCSS", "Docker", "Git", "REST APIs", "GraphQL",
+// What I can do, each backed by a product that shows it. Keep every line checkable.
+const skills = [
+  {
+    title: "Complete products",
+    icon: "fa-solid fa-layer-group",
+    text: "I take an idea to a live product: database, access rules, API, screens and deployment.",
+    tags: ["next.js", "typescript", "firebase"],
+    proof: { label: "Agunwami Enterprise", href: "https://agunwamienterprise.com" },
+  },
+  {
+    title: "Payments and payouts",
+    icon: "fa-solid fa-credit-card",
+    text: "Checkout for customers and payouts to sellers. On Lodger, students pay rent and landlords get paid.",
+    tags: ["stripe", "stripe connect", "webhooks"],
+    proof: { label: "Lodger", href: "/projects/lodger" },
+  },
+  {
+    title: "Chat, video and voice calls",
+    icon: "fa-solid fa-video",
+    text: "Calls that ring with no tab open, keep going when a phone user switches away, and can be recorded.",
+    tags: ["livekit", "web push", "firebase"],
+    proof: { label: "Agunwami Enterprise", href: "https://agunwamienterprise.com" },
+  },
+  {
+    title: "Useful AI features",
+    icon: "fa-solid fa-wand-magic-sparkles",
+    text: "Call notes that list decisions and action items, marking against a rubric, and photo checks on Lodger listings.",
+    tags: ["claude api", "gemini"],
+    proof: { label: "Agunwami Enterprise", href: "https://agunwamienterprise.com" },
+  },
+  {
+    title: "Private data, kept private",
+    icon: "fa-solid fa-user-shield",
+    text: "Separate portals and permissions for each kind of user. On CareKey, patients choose which doctors see their records.",
+    tags: ["firestore rules", "vitest"],
+    proof: { label: "CareKey", href: "/projects/carekey" },
+  },
+  {
+    title: "Apps that work offline",
+    icon: "fa-solid fa-mobile-screen",
+    text: "Web apps people can install on a phone, open without a connection and get alerts from.",
+    tags: ["pwa", "tanstack query", "tailwind css"],
+    proof: { label: "Weather App", href: "/projects/weather-app" },
+  },
 ];
 
 const SOCIAL_ICONS = { x: "fa-brands fa-x-twitter", linkedin: "fa-brands fa-linkedin-in", facebook: "fa-brands fa-facebook-f", whatsapp: "fa-brands fa-whatsapp", instagram: "fa-brands fa-instagram", discord: "fa-brands fa-discord", telegram: "fa-brands fa-telegram" };
 
-// Where I've worked, newest first. Keep every line checkable.
-const experience = [
+// My working life as a story, newest chapter first. Keep every line checkable.
+const chapters = [
   {
+    dates: "May 2026 – present",
+    current: true,
     role: "Technical Lead",
     org: "Agunwami Enterprise",
     href: "https://agunwamienterprise.com",
-    dates: "2026 – present",
-    current: true,
-    points: [
-      "Built most of the company's staff platform: chat, video and voice calls, documents, e-signatures, tasks and approvals. I wrote 186 of its 194 merged pull requests.",
-      "Added AI features on the Claude API: call notes with decisions and action items, and marking of training work against a rubric.",
-      "Lead Letterwell, an email platform in development, and wrote its API and send worker.",
-      "Mentor three engineers, review the team's pull requests and wrote its engineering handbook.",
+    title: "Asked to lead the team",
+    story: [
+      "Eight months after I joined, the company put me in charge of its developers. Since then I've built the platform its staff work in: chat, video and voice calls, documents, e-signatures, tasks, time tracking and approvals, all in one place.",
+      "I added AI that turns a call into decisions and action items, made a text editor other React projects can use, and wrote the handbook the team works from. I mentor three engineers, and I'm now building Letterwell, an email platform for small businesses.",
     ],
-    tags: ["next.js", "typescript", "firebase", "livekit", "hono", "postgres"],
+    built: [
+      { name: "Company site and staff platform", image: "/work/agunwami.webp", href: "https://agunwamienterprise.com" },
+      { name: "Agunwami Text Editor", image: "/work/text-editor.webp", href: "https://agunwamienterprise.com/text-editor" },
+      { name: "Engineering handbook", image: "/work/handbook.webp", href: "https://handboook.web.app/" },
+    ],
+    tools: ["Next.js", "TypeScript", "Firebase", "LiveKit", "Claude API", "Node.js", "PostgreSQL", "Docker"],
   },
   {
-    role: "Frontend Engineer",
-    org: "Omegtric Technologies (SkillsBridge)",
-    href: "https://www.omegtric.com",
+    dates: "Sep 2025 – May 2026",
+    role: "Full-Stack Developer",
+    org: "Agunwami Enterprise",
+    href: "https://agunwamienterprise.com",
+    title: "Joining Agunwami",
+    story: [
+      "I came in to work on the company's learning platform. I built its course, learning path and community pages, with light and dark themes and layouts that hold up on a phone.",
+    ],
+    tools: ["Next.js", "TypeScript", "SCSS", "Tailwind CSS"],
+  },
+  {
     dates: "2026",
-    points: [
-      "Built admin pages for SkillsBridge, an online learning platform for institutions, and connected them to its API.",
-      "Worked in a team with code reviews, a task board and weekly stand-ups, and made the pages work on phones.",
+    role: "Frontend Engineer",
+    org: "Omegtric Technologies",
+    href: "https://www.omegtric.com/product",
+    title: "Tools for institutions",
+    story: [
+      "Omegtric makes SkillsBridge, a platform institutions use to manage learning and track progress. I built admin pages for it, connected them to the API and made them work on phones, in a team with code reviews and weekly stand-ups.",
     ],
-    tags: ["next.js", "typescript", "tailwind css", "redux toolkit", "tanstack query"],
+    built: [{ name: "SkillsBridge", image: "/work/skillsbridge.webp", href: "https://www.omegtric.com/product" }],
+    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Redux Toolkit", "TanStack Query"],
   },
   {
+    dates: "2023 – present",
     role: "Solo Developer",
     org: "My own products",
-    dates: "2023 – present",
-    points: [
-      "Designed, built and launched five live products as the only developer: Lodger, CareKey, Quick Drivers Card, Evolve and a weather app.",
-      "Lodger lets students find and pay for housing through Stripe. CareKey lets patients choose which doctors see their records. The weather app works offline and sends alerts.",
+    title: "Building on my own",
+    story: [
+      "I taught myself by building. First a portfolio in plain HTML, CSS and JavaScript, then websites for Harishi Wine and Ancients. In 2025 I moved to TypeScript and Next.js, and the ideas got bigger.",
+      "Lodger lets students find and pay for housing. CareKey lets patients choose which doctors see their records. My weather app works offline and sends alerts. I designed, built and launched each one myself.",
     ],
-    tags: ["next.js", "typescript", "firebase", "stripe", "redis", "vitest"],
+    built: [
+      { name: "Lodger", image: "/lodger.png", href: "/projects/lodger" },
+      { name: "CareKey", image: "/carekey.png", href: "/projects/carekey" },
+      { name: "Weather App", image: "/weather-app.png", href: "/projects/weather-app" },
+    ],
+    tools: ["Next.js", "TypeScript", "Firebase", "Stripe", "Redis", "Tailwind CSS"],
   },
   {
+    dates: "2022",
     role: "Frontend Developer Intern",
     org: "Ububa Technology",
     href: "https://ububa.org",
-    dates: "2022",
-    points: [
-      "Built parts of the home, about and project pages of the Ralonick company website, working in a team on GitHub.",
+    title: "My first team",
+    story: [
+      "Three months after opening my GitHub account I was an intern in Port Harcourt, building a real company's website with other developers. I worked on the home, about and project pages for Ralonick, a construction and oil and gas services company, and learned to ship through branches and pull requests.",
     ],
-    tags: ["next.js", "typescript", "scss"],
+    built: [{ name: "Ralonick website", image: "/ralonic.png", href: "/projects/ralonick" }],
+    tools: ["Next.js", "TypeScript", "SCSS"],
+  },
+  {
+    dates: "9 May 2022",
+    title: "Where it started",
+    story: ["I opened a GitHub account and pushed my first pages, in HTML and CSS."],
+    tools: ["HTML5", "CSS3"],
   },
 ];
 
@@ -101,12 +162,10 @@ const FACTS = [
   { key: "email", value: SITE.email, href: `mailto:${SITE.email}` },
 ];
 
-const shortHash = (year, i) => `${(parseInt(year, 10) * 7919 + i * 104729).toString(16).slice(-7)}`;
-
 export default function ClientAbout() {
   const graph = useRef(null);
 
-  // Journey: the git graph's rail fills as you scroll, lighting each commit as it's reached
+  // Work story: the git graph's rail fills as you scroll, lighting each commit as it's reached
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add(MQ.motion, () => {
@@ -164,7 +223,8 @@ export default function ClientAbout() {
               every day: the data model, the access rules, the API and the interface.
             </p>
             <p className="bio">
-              Right now I'm Technical Lead at Agunwami Enterprise, where I built most of the staff
+              I joined Agunwami Enterprise as a Full-Stack Developer in September 2025 and became its
+              Technical Lead in May 2026. I built the staff
               platform: chat, video calls, documents, approvals and AI call notes in one place. I also
               mentor three engineers and wrote the team's engineering handbook.
             </p>
@@ -220,85 +280,119 @@ export default function ClientAbout() {
         </Reveal>
       </div>
 
-      {/* ═══════════ EXPERIENCE ═══════════ */}
+      {/* ═══════════ WHERE I'VE WORKED ═══════════ */}
       <section className="section" id="experience">
         <Reveal className="cmd-head">
           <div>
-            <p className="cmd-line"><span className="tk-prompt">❯</span>cat experience.log</p>
+            <p className="cmd-line"><span className="tk-prompt">❯</span>git log --graph --author=jesse</p>
             <SplitHeading text="Where I've worked" />
+            <p className="cmd-sub">From my first pages in 2022 to leading a team in 2026, newest first.</p>
           </div>
           <Link href="/projects" className="text-link">
-            See the projects <i className="fa-solid fa-arrow-right" />
+            All my projects <i className="fa-solid fa-arrow-right" />
           </Link>
         </Reveal>
 
-        <Reveal className="window">
-          <ol className="window-body exp">
-            {experience.map((job) => (
-              <li key={job.org} className="exp-item">
-                <div className="exp-head">
-                  <p className="exp-dates mono">{job.dates}</p>
-                  {job.current && <p className="status live">current role</p>}
+        <ol className="graph" ref={graph}>
+          {chapters.map((c) => (
+            <li key={c.title} className="graph-item">
+              <span className="graph-node" aria-hidden="true" />
+              <Reveal className="chapter">
+                <div className="chapter-meta">
+                  <p className="chapter-dates mono">{c.dates}</p>
+                  {c.role && <p className="chapter-role">{c.role}</p>}
+                  {c.org && (
+                    <p className="chapter-org">
+                      {c.href ? (
+                        <a href={c.href} target="_blank" rel="noopener noreferrer" className="fact-link">{c.org}</a>
+                      ) : c.org}
+                    </p>
+                  )}
+                  {c.current && <p className="status live">current role</p>}
                 </div>
-                <div>
-                  <h3 className="exp-role">{job.role}</h3>
-                  <p className="exp-org">
-                    {job.href ? (
-                      <a href={job.href} target="_blank" rel="noopener noreferrer" className="fact-link">{job.org}</a>
-                    ) : job.org}
-                  </p>
-                  <ul className="exp-points">
-                    {job.points.map((pt) => <li key={pt}>{pt}</li>)}
+
+                <div className="chapter-body">
+                  <h3 className="chapter-title">{c.title}</h3>
+                  {c.story.map((p) => <p key={p} className="chapter-text">{p}</p>)}
+
+                  {c.built && (
+                    <ul className={`shots ${c.built.length === 1 ? "shots-one" : ""}`} aria-label="What I built">
+                      {c.built.map((b) => (
+                        <li key={b.name}>
+                          <Tilt
+                            as={b.href.startsWith("/") ? Link : "a"}
+                            href={b.href}
+                            {...(b.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                            className="shot"
+                            data-cursor="Open"
+                            max={5}
+                          >
+                            <span className="shot-img">
+                              <Image src={b.image} alt="" fill sizes="(min-width: 1000px) 24vw, (min-width: 640px) 45vw, 90vw" />
+                            </span>
+                            <span className="shot-name">
+                              {b.name} <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                            </span>
+                          </Tilt>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <ul className="chapter-tools" aria-label="Tools used">
+                    {c.tools.map((t) => {
+                      const logo = techMap[t.toLowerCase()];
+                      return (
+                        <li key={t}>
+                          {logo && <img src={logo} alt="" width={16} height={16} loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} />}
+                          {t}
+                        </li>
+                      );
+                    })}
                   </ul>
-                  <div className="tags">
-                    {job.tags.map((t) => <span key={t} className="tag">{t}</span>)}
-                  </div>
                 </div>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* ═══════════ JOURNEY ═══════════ */}
-      <section className="section" id="journey">
+      {/* ═══════════ WHAT I CAN DO ═══════════ */}
+      <section className="section" id="skills">
         <Reveal className="cmd-head">
           <div>
-            <p className="cmd-line"><span className="tk-prompt">❯</span>git log --graph --reverse</p>
-            <SplitHeading text="My journey" />
+            <p className="cmd-line"><span className="tk-prompt">❯</span>ls ./what-i-can-do</p>
+            <SplitHeading text="What I can do for you" />
+            <p className="cmd-sub">Each of these comes from a product I've built.</p>
           </div>
+          <Link href="/contact" className="text-link">
+            Tell me what you need <i className="fa-solid fa-arrow-right" />
+          </Link>
         </Reveal>
 
-        <Reveal className="window">
-          <ol className="window-body graph" ref={graph}>
-            {timelineEvents.map((ev, i) => (
-              <li key={ev.title} className="graph-item stagger-item" style={{ "--i": i }}>
-                <span className="graph-node" aria-hidden="true" />
-                <p className="graph-head mono">
-                  <span className="tk-str" data-decode>{shortHash(ev.year, i)}</span>{" "}
-                  <span className="graph-tag">(tag: <span className="accent">{ev.year}</span>)</span>
-                </p>
-                <h3 className="graph-title">{ev.title}</h3>
-                <p className="graph-desc">{ev.desc}</p>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-      </section>
-
-      {/* ═══════════ TOOLKIT ═══════════ */}
-      <section className="section" id="toolkit">
-        <Reveal className="cmd-head">
-          <div>
-            <p className="cmd-line"><span className="tk-prompt">❯</span>man toolkit</p>
-            <SplitHeading text="Toolkit & philosophy" />
-            <p className="cmd-sub">
-              A modern, end-to-end stack — clean architecture and performance-first thinking.
-              Pick a tool to see what it does and where I've used it.
-            </p>
-          </div>
-        </Reveal>
-        <ClientToolkit toolkit={toolkit} />
+        <div className="skill-grid">
+          {skills.map((s, i) => (
+            <Reveal key={s.title} delay={(i % 3) * 80} className="window skill">
+              <div className="window-body skill-body">
+                <h3 className="skill-title"><i className={s.icon} aria-hidden="true" /> {s.title}</h3>
+                <p className="skill-text">{s.text}</p>
+                <div className="tags">
+                  {s.tags.map((t) => <span key={t} className="tag">{t}</span>)}
+                </div>
+                {s.proof && (
+                  <p className="skill-proof mono">
+                    <span className="dim">seen in </span>
+                    {s.proof.href.startsWith("/") ? (
+                      <Link href={s.proof.href} className="fact-link">{s.proof.label}</Link>
+                    ) : (
+                      <a href={s.proof.href} target="_blank" rel="noopener noreferrer" className="fact-link">{s.proof.label}</a>
+                    )}
+                  </p>
+                )}
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       {/* ═══════════ COMMUNITY ═══════════ */}

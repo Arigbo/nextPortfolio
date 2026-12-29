@@ -26,7 +26,7 @@ export const techStackData = {
     },
     {
       name: "Axios",
-      logo: "https://axios-http.com/assets/logo.svg",
+      logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/axios/axios-plain.svg",
     },
     {
       name: "Material UI",
@@ -46,7 +46,7 @@ export const techStackData = {
     },
     {
       name: "Date-fns",
-      logo: "https://date-fns.org/img/favicon-32x32.png",
+      logo: "https://github.com/date-fns.png?size=64",
     },
   ],
   backend: [
@@ -80,15 +80,15 @@ export const techStackData = {
     },
     {
       name: "Supabase",
-      logo: "https://seeklogo.com/images/S/supabase-logo-EEA3F1A0D1-seeklogo.com.png",
+      logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg",
     },
     {
       name: "Jotai",
-      logo: "https://jotai.org/static/favicon.ico",
+      logo: "https://github.com/pmndrs.png?size=64",
     },
     {
       name: "Tanstack Query",
-      logo: "https://tanstack.com/query/v4/img/favicon.png",
+      logo: "https://tanstack.com/favicon-32x32.png",
     },
     {
       name: "Cloudflare",
@@ -125,6 +125,7 @@ export const techStackData = {
 
 // Logos for libraries that appear in project stacks but not in the skills list above
 const projectOnlyLogos = {
+  "redux toolkit": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
   bootstrap: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
 };
 
