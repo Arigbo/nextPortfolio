@@ -11,6 +11,7 @@ import { techMap } from "@/lib/projectsData";
 import { SITE, SOCIALS, yearsExp } from "@/lib/site";
 import { openResume } from "@/lib/resume";
 import DownloadButton from "@/components/DownloadButton";
+import CopyEmail from "@/components/CopyEmail";
 import HeroDots from "@/components/HeroDots";
 import CardSpotlight from "@/components/CardSpotlight";
 import { gsap, MQ } from "@/lib/gsap";
@@ -73,7 +74,7 @@ const chapters = [
     title: "Asked to lead the team",
     story: [
       "Eight months after I joined, the company put me in charge of its developers. Since then I've built the platform its staff work in: chat, video and voice calls, documents, e-signatures, tasks, time tracking and approvals, all in one place.",
-      "I added AI that turns a call into decisions and action items, made a text editor other React projects can use, and wrote the handbook the team works from. I mentor three engineers, and I'm now building Letterwell, an email platform for small businesses.",
+      "I added AI that turns a call into decisions and action items, made a text editor other React projects can use, and wrote the handbook the team works from. I'm now building Letterwell, an email platform for small businesses.",
     ],
     built: [
       { name: "Company site and staff platform", image: "/work/agunwami.webp", href: "https://agunwamienterprise.com" },
@@ -141,15 +142,14 @@ const chapters = [
   },
 ];
 
+// The facts people hiring look for first
 const FACTS = [
-  { key: "currently", value: "Technical Lead, Agunwami Enterprise" },
-  { key: "location", value: SITE.location },
-  { key: "experience", value: `${yearsExp}+ years` },
-  { key: "education", value: "B.Sc. Computer Science" },
-  { key: "focus", value: "Next.js · TypeScript · Node.js" },
-  { key: "community", value: "GDG Cloud Port Harcourt" },
-  { key: "github", value: "github.com/Arigbo", href: SOCIALS[0].href },
-  { key: "email", value: SITE.email, href: `mailto:${SITE.email}` },
+  { label: "now", value: "Technical Lead", note: "Agunwami Enterprise" },
+  { label: "experience", value: `${yearsExp}+ years`, note: "building since May 2022" },
+  { label: "launched solo", value: "5 products", note: "all live" },
+  { label: "based in", value: "Rivers State", note: "Nigeria, working remotely" },
+  { label: "studied", value: "Computer Science", note: "B.Sc., University of Port Harcourt" },
+  { label: "community", value: "GDG Cloud", note: "Port Harcourt" },
 ];
 
 export default function ClientAbout() {
@@ -189,89 +189,63 @@ export default function ClientAbout() {
     <div className="page container about has-dots">
       <HeroDots variant="page" />
       {/* ═══════════ INTRO ═══════════ */}
-      <Reveal className="cmd-head">
-        <div>
-          <p className="cmd-line"><span className="tk-prompt">❯</span>cat about.md</p>
-          <SplitHeading as="h1" text="About me" />
-          <p className="cmd-sub">
-            Full-stack engineer and technical lead with {yearsExp}+ years of building web products end to end.
+      <div className="about-hero">
+        <Reveal className="about-lead">
+          <p className="about-cmd mono"><span className="tk-prompt">❯</span> cat about.md</p>
+          <SplitHeading as="h1" text="Hi, I'm Jesse" />
+          <p className="about-statement">
+            I'm a full-stack engineer. I take products from a first idea to something people can use.
           </p>
+          <p className="bio">
+            At Agunwami Enterprise I built the platform the company's staff work in, and I now lead its
+            developers. On my own, I've launched a student-housing marketplace, a health records portal
+            and a weather app that works offline.
+          </p>
+          <p className="bio">
+            I learned by building real things and putting them online. That's still how I work.
+          </p>
+
           <p className="status live pulse about-open">Open for hire: full-time or contract, remote</p>
-        </div>
-      </Reveal>
-
-      <div className="intro-grid">
-        <Reveal className="window">
-          <div className="window-bar">
-            <i className="fa-brands fa-markdown tone-blue" aria-hidden="true" />
-            <span className="window-title" style={{ textAlign: "left" }}>about.md</span>
+          <div className="intro-actions">
+            <Link href="/contact" className="btn btn-primary btn-lg" data-magnetic>
+              Hire me <i className="fa-solid fa-arrow-right" />
+            </Link>
+            <a href={SITE.resume} onClick={openResume} className="btn btn-lg">
+              <i className="fa-solid fa-eye" /> View resume
+            </a>
+            <DownloadButton className="btn btn-ghost btn-lg" label="Download" />
           </div>
-          <div className="window-body">
-            <h2 className="md-h"><span className="md-hash">##</span> whoami</h2>
-            <p className="bio">
-              I'm Jesse, a full-stack engineer from Nigeria. I take products from a first idea to
-              something people can use: the data model, the access rules, the API and the screens.
-            </p>
-            <p className="bio">
-              As Technical Lead at Agunwami Enterprise, I built the platform the company's staff work
-              in, and I mentor three engineers. On my own, I've launched a student-housing
-              marketplace, a health records portal and a weather app that works offline.
-            </p>
-            <p className="bio">
-              I started in May 2022 with plain HTML and CSS, and I learned by building real things and
-              putting them online. That's still how I work.
-            </p>
-            <p className="bio bio-hire">
-              I'm open for hire. If you need someone who can own a feature from the database to the
-              last pixel, or lead the team building it, let's talk.
-            </p>
-
-            <h2 className="md-h"><span className="md-hash">##</span> facts</h2>
-            <dl className="facts">
-              {FACTS.map((f, i) => (
-                <div key={f.key} className="fact stagger-item" style={{ "--i": i }}>
-                  <dt className="tk-key">{f.key}:</dt>
-                  <dd>
-                    {f.href ? (
-                      <a href={f.href} className="fact-link" data-decode {...(f.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                        {f.value}
-                      </a>
-                    ) : (
-                      <span className="tk-str" data-decode>{f.value}</span>
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="intro-actions">
-              <Link href="/contact" className="btn btn-primary" data-magnetic>
-                Hire me <i className="fa-solid fa-arrow-right" />
-              </Link>
-              <DownloadButton className="btn" />
-              <a href={SITE.resume} onClick={openResume} className="btn">
-                <i className="fa-solid fa-eye" /> Preview
+          <div className="about-contact mono">
+            <CopyEmail />
+            {SOCIALS.slice(0, 2).map((l) => (
+              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="fact-link">
+                <i className={l.icon} aria-hidden="true" /> {l.label}
               </a>
-            </div>
+            ))}
           </div>
         </Reveal>
 
-        <Reveal className="photo-reveal" delay={100}>
-          <Tilt className="window photo-window" max={6}>
-            <div className="window-bar">
-              <i className="fa-regular fa-image tone-purple" aria-hidden="true" />
-              <span className="window-title" style={{ textAlign: "left" }}>graduation.jpg</span>
-              <span className="window-meta">preview</span>
-            </div>
+        <Reveal delay={100}>
+          <Tilt as="figure" className="about-photo" max={6}>
             <div className="photo-frame">
-              <Image src="/graduation.jpg" alt="Arigbo Jesse in graduation cap and gown" width={822} height={1024} sizes="(min-width: 1360px) 33vw, (min-width: 900px) 430px, 100vw" priority data-parallax-img />
+              <Image src="/jesse-devfest.webp" alt="Arigbo Jesse at DevFest Port Harcourt 2025" width={1000} height={1250} sizes="(min-width: 1360px) 36vw, (min-width: 900px) 430px, 100vw" priority data-parallax-img />
             </div>
-            <p className="photo-caption mono">
-              <span className="tk-com">// {SITE.name}, B.Sc. Computer Science</span>
-            </p>
+            <figcaption>At DevFest Port Harcourt, 2025</figcaption>
           </Tilt>
         </Reveal>
       </div>
+
+      <Reveal as="dl" className="about-facts" aria-label="Quick facts">
+        {FACTS.map((f, i) => (
+          <div key={f.label} className="about-fact stagger-item" style={{ "--i": i }}>
+            <dt>{f.label}</dt>
+            <dd>
+              <strong>{f.value}</strong>
+              <span>{f.note}</span>
+            </dd>
+          </div>
+        ))}
+      </Reveal>
 
       {/* ═══════════ WHERE I'VE WORKED ═══════════ */}
       <section className="section" id="experience">
