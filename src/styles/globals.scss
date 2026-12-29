@@ -93,7 +93,9 @@
   --sans: var(--font-sans), "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 14px;
   --radius-sm: 9px;
-  --header-h: 60px;
+  --header-h: 3.75rem;
+  /* one page width for everything: 1140px on laptops, then it grows with the screen */
+  --page-w: min(max(1140px, 84vw), 2240px, 100% - 32px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -108,6 +110,9 @@
 
 /* clip (not hidden) so mobile browsers can't pan sideways and sticky still works */
 html {
+  /* past 1440px the whole type scale (and every rem-based space) grows gently:
+     about 18px at 1920, 20.5px at 2560, 24px at most */
+  font-size: clamp(100%, calc(100% + (100vw - 1440px) * 0.004), 150%);
   overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 24px);
@@ -125,7 +130,7 @@ body {
   background-size: 24px 24px;
   color: var(--text);
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -179,7 +184,7 @@ h1, h2, h3, h4 {
 
 /* ── Layout helpers ───────────────────────────────────────── */
 .container {
-  width: min(1140px, 100% - 32px);
+  width: var(--page-w);
   margin-inline: auto;
 }
 
@@ -234,7 +239,7 @@ h1, h2, h3, h4 {
 
   .cmd-sub {
     margin-top: 0.6rem;
-    max-width: 620px;
+    max-width: 38.75rem;
     color: var(--dim);
   }
 }
@@ -763,7 +768,7 @@ html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
 }
 
 /* ── Live site preview (components/LivePreview.jsx) ── */
-.live {
+.live-view {
   position: relative;
   display: block;
   width: 100%;
@@ -791,7 +796,7 @@ html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
   pointer-events: none; /* look-only: clicks and wheel go to the page around it */
   transition: opacity 0.6s var(--ease);
 
-  .live.is-loaded & { opacity: 1; }
+  .live-view.is-loaded & { opacity: 1; }
 }
 
 .live-badge {
@@ -860,7 +865,7 @@ html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
 .page-dots {
   position: absolute;
   inset: 0 0 auto;
-  height: min(620px, 85vh);
+  height: min(38.75rem, 85vh);
   z-index: -1;
   pointer-events: none;
   -webkit-mask-image: radial-gradient(ellipse 70% 70% at 35% 32%, #000 20%, transparent 75%);

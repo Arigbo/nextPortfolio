@@ -37,7 +37,7 @@ export default function ProjectCard({ project, priority = false }) {
             alt={`${project.title} preview`}
             width={project.imageSize.width}
             height={project.imageSize.height}
-            sizes="(min-width: 1000px) 360px, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1360px) 28vw, (min-width: 1000px) 360px, (min-width: 640px) 50vw, 100vw"
             priority={priority}
           />
         ) : (

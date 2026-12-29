@@ -94,7 +94,7 @@ export default function ResumeViewer() {
                 alt={`Resume, page ${i + 1} of ${RESUME.pages.length}`}
                 width={pg.width}
                 height={pg.height}
-                sizes="(min-width: 860px) 760px, 92vw"
+                sizes="(min-width: 1700px) 1000px, (min-width: 860px) 760px, 92vw"
                 priority={i === 0}
               />
               <span className="resume-scan" aria-hidden="true" />

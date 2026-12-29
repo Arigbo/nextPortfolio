@@ -13,7 +13,7 @@
 
 .detail-tagline {
   margin-top: 0.9rem;
-  max-width: 760px;
+  max-width: 47.5rem;
   font-size: 1.08rem;
   color: var(--text);
 }
@@ -87,7 +87,7 @@
 .browser-view {
   display: block;
   position: relative;
-  max-height: 660px;
+  max-height: max(660px, 72vh);
   overflow: hidden;
   background: var(--surface-2);
 
@@ -161,10 +161,11 @@
   gap: 1.25rem;
   align-items: start;
 
-  @media (min-width: 960px) { grid-template-columns: minmax(0, 1fr) 340px; }
+  @media (min-width: 960px) { grid-template-columns: minmax(0, 1fr) 21.25rem; }
 }
 
 .md-p {
+  max-width: 75ch;
   margin-bottom: 1.75rem;
   color: var(--text);
 }
