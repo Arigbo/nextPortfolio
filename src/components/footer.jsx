@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 import { NAV, SITE, SOCIALS } from "@/lib/site";
 import { openResume } from "@/lib/resume";
-import ProximityText from "@/components/ProximityText";
+import HireCta from "@/components/HireCta";
 
 // Back to the top: a long, eased Lenis glide (native smooth scroll without it)
 const toTop = (e) => {
@@ -20,28 +20,8 @@ export default function Footer() {
 
   return (
     <footer className="site-footer">
-      {/* CTA — redundant on the contact page itself */}
-      {pathname !== "/contact" && (
-        <div className="container">
-          <div className="footer-cta window">
-            <div className="window-bar">
-              <span className="dots"><i /><i /><i /></span>
-              <span className="window-title">~/{SITE.handle} — zsh</span>
-            </div>
-            <div className="window-body footer-cta-body">
-              <div>
-                <p className="footer-cta-cmd" data-scramble-line>
-                  <span className="tk-prompt">❯</span> echo <span className="tk-str">"have a project in mind?"</span>
-                </p>
-                <ProximityText as="h2" className="footer-cta-title" text="Let's build something great together." />
-              </div>
-              <Link href="/contact" className="btn btn-primary" data-magnetic>
-                Get in touch <i className="fa-solid fa-arrow-right" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* The invitation — redundant on the contact page itself */}
+      {pathname !== "/contact" && <HireCta />}
 
       <div className="container footer-grid">
         <div className="footer-brand">
@@ -50,9 +30,8 @@ export default function Footer() {
             <span className="brand-path"><span className="tk-prompt">~/</span>{SITE.handle}</span>
           </Link>
           <p className="footer-blurb">
-            {SITE.role} building fast, scalable web products with Next.js, Node.js and the cloud.
+            I build web apps with Next.js, TypeScript and Node.js.
           </p>
-          <span className="status live pulse">available for new projects</span>
         </div>
 
         <nav className="footer-col" aria-label="Footer">
