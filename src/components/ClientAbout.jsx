@@ -16,14 +16,6 @@ import CardSpotlight from "@/components/CardSpotlight";
 import { gsap, MQ } from "@/lib/gsap";
 import "@/styles/about.scss";
 
-// Add real profile URLs to `links` (e.g. { platform: "X", url: "https://x.com/..." }) and they'll render.
-const communities = [
-  { name: "GDG Community", links: [] },
-  { name: "Ancients",      links: [] },
-  { name: "Sui",           links: [] },
-  { name: "Codex",         links: [] },
-];
-
 // What I can do, each backed by a product that shows it. Keep every line checkable.
 const skills = [
   {
@@ -69,8 +61,6 @@ const skills = [
     proof: { label: "Weather App", href: "/projects/weather-app" },
   },
 ];
-
-const SOCIAL_ICONS = { x: "fa-brands fa-x-twitter", linkedin: "fa-brands fa-linkedin-in", facebook: "fa-brands fa-facebook-f", whatsapp: "fa-brands fa-whatsapp", instagram: "fa-brands fa-instagram", discord: "fa-brands fa-discord", telegram: "fa-brands fa-telegram" };
 
 // My working life as a story, newest chapter first. Keep every line checkable.
 const chapters = [
@@ -152,12 +142,12 @@ const chapters = [
 ];
 
 const FACTS = [
-  { key: "status", value: "open for hire" },
   { key: "currently", value: "Technical Lead, Agunwami Enterprise" },
   { key: "location", value: SITE.location },
   { key: "experience", value: `${yearsExp}+ years` },
-  { key: "education", value: "B.S. Computer Science" },
-  { key: "focus", value: "Next.js · Node.js · Cloud" },
+  { key: "education", value: "B.Sc. Computer Science" },
+  { key: "focus", value: "Next.js · TypeScript · Node.js" },
+  { key: "community", value: "GDG Cloud Port Harcourt" },
   { key: "github", value: "github.com/Arigbo", href: SOCIALS[0].href },
   { key: "email", value: SITE.email, href: `mailto:${SITE.email}` },
 ];
@@ -219,18 +209,21 @@ export default function ClientAbout() {
           <div className="window-body">
             <h2 className="md-h"><span className="md-hash">##</span> whoami</h2>
             <p className="bio">
-              I'm a full-stack engineer who takes products from a first idea to something people use
-              every day: the data model, the access rules, the API and the interface.
+              I'm Jesse, a full-stack engineer from Nigeria. I take products from a first idea to
+              something people can use: the data model, the access rules, the API and the screens.
             </p>
             <p className="bio">
-              I joined Agunwami Enterprise as a Full-Stack Developer in September 2025 and became its
-              Technical Lead in May 2026. I built the staff
-              platform: chat, video calls, documents, approvals and AI call notes in one place. I also
-              mentor three engineers and wrote the team's engineering handbook.
+              As Technical Lead at Agunwami Enterprise, I built the platform the company's staff work
+              in, and I mentor three engineers. On my own, I've launched a student-housing
+              marketplace, a health records portal and a weather app that works offline.
+            </p>
+            <p className="bio">
+              I started in May 2022 with plain HTML and CSS, and I learned by building real things and
+              putting them online. That's still how I work.
             </p>
             <p className="bio bio-hire">
               I'm open for hire. If you need someone who can own a feature from the database to the
-              last pixel, and keep it working after launch, let's talk.
+              last pixel, or lead the team building it, let's talk.
             </p>
 
             <h2 className="md-h"><span className="md-hash">##</span> facts</h2>
@@ -274,7 +267,7 @@ export default function ClientAbout() {
               <Image src="/graduation.jpg" alt="Arigbo Jesse in graduation cap and gown" width={822} height={1024} sizes="(min-width: 1360px) 33vw, (min-width: 900px) 430px, 100vw" priority data-parallax-img />
             </div>
             <p className="photo-caption mono">
-              <span className="tk-com">// {SITE.name}, B.S. Computer Science</span>
+              <span className="tk-com">// {SITE.name}, B.Sc. Computer Science</span>
             </p>
           </Tilt>
         </Reveal>
@@ -400,9 +393,9 @@ export default function ClientAbout() {
         <Reveal className="cmd-head">
           <div>
             <p className="cmd-line"><span className="tk-prompt">❯</span>ls ~/community</p>
-            <SplitHeading text="Communities" />
+            <SplitHeading text="Community" />
             <p className="cmd-sub">
-              My journey isn't just about code — it's about people. Photos from events I've attended.
+              Meeting other developers in Port Harcourt. Photos from events I've attended.
             </p>
           </div>
         </Reveal>
@@ -427,50 +420,6 @@ export default function ClientAbout() {
                 </div>
                 </CardSpotlight>
               </Tilt>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* ═══════════ MEMBERSHIPS ═══════════ */}
-      <section className="section" id="memberships">
-        <Reveal className="cmd-head">
-          <div>
-            <p className="cmd-line"><span className="tk-prompt">❯</span>cat memberships.yml</p>
-            <SplitHeading text="Memberships & networks" />
-          </div>
-        </Reveal>
-
-        <div className="member-grid">
-          {communities.map((c, i) => (
-            <Reveal key={c.name} delay={i * 70} className="window member">
-              <div className="window-body">
-                <p className="code">
-                  <span className="tk-punc">- </span><span className="tk-key">name</span><span className="tk-punc">: </span>
-                  <span className="tk-str" data-decode>{c.name}</span>
-                </p>
-                {c.links.length > 0 && (
-                  <>
-                    <p className="code member-links-label">
-                      {"  "}<span className="tk-key">links</span><span className="tk-punc">:</span>
-                    </p>
-                    <div className="member-links">
-                      {c.links.map((s) => (
-                        <a
-                          key={s.platform}
-                          href={s.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="icon-btn"
-                          aria-label={`${c.name} on ${s.platform}`}
-                        >
-                          <i className={SOCIAL_ICONS[s.platform.toLowerCase()] ?? "fa-solid fa-link"} aria-hidden="true" />
-                        </a>
-                      ))}
-                    </div>
-                  </>
-                )}
-              </div>
             </Reveal>
           ))}
         </div>

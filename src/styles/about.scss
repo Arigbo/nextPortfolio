@@ -362,25 +362,3 @@
 
   p { font-size: 0.88rem; color: var(--dim); }
 }
-
-/* ── Memberships ── */
-.member-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-
-  @media (min-width: 560px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 1000px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-.member .window-body { padding: 1.15rem 1.25rem; }
-
-.member-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.5rem;
-  padding-left: 1rem;
-
-  .icon-btn { width: 32px; height: 32px; font-size: 0.8rem; }
-}
