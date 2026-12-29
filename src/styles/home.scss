@@ -566,9 +566,6 @@
   aspect-ratio: 2 / 1;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
-
-  .live-view { transition: transform 0.8s var(--ease); }
-  .showcase-screen:hover & .live-view { transform: scale(1.04); }
 }
 
 .showcase-copy {
