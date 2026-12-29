@@ -5,6 +5,8 @@ import Image from "next/image";
 
 // Width the live site is laid out at before being scaled down to fit the frame
 const VIEW_W = 1366;
+// Sites fade their first screen in after loading: keep the screenshot up until that is done
+const SETTLE_MS = 1800;
 
 // Wait until the page itself has finished loading before pulling in another site
 const whenPageReady = () =>
@@ -21,6 +23,7 @@ const whenPageReady = () =>
  */
 export default function LivePreview({ project, live = true, sizes, priority = false, alt = "" }) {
   const box = useRef(null);
+  const settle = useRef(0);
   const [size, setSize] = useState(null);
   const [ready, setReady] = useState(false); // in view, and the page is done loading
   const [loaded, setLoaded] = useState(false);
@@ -59,6 +62,7 @@ export default function LivePreview({ project, live = true, sizes, priority = fa
   // A card that stops being live drops its frame; it loads fresh next time
   useEffect(() => {
     if (!canFrame) setLoaded(false);
+    return () => clearTimeout(settle.current);
   }, [canFrame]);
 
   const scale = size ? size.width / VIEW_W : 0;
@@ -87,7 +91,7 @@ export default function LivePreview({ project, live = true, sizes, priority = fa
           aria-hidden="true"
           sandbox="allow-scripts allow-same-origin"
           referrerPolicy="strict-origin-when-cross-origin"
-          onLoad={() => setLoaded(true)}
+          onLoad={() => { settle.current = setTimeout(() => setLoaded(true), SETTLE_MS); }}
         />
       )}
       {showFrame && loaded && (

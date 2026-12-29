@@ -10,6 +10,7 @@ import "@/styles/contact.scss";
 
 const EMPTY = { name: "", email: "", subject: "", message: "" };
 const MAX_MESSAGE = 1000;
+const SUBJECTS = { hire: "I'd like to hire you", collab: "I'd like to collaborate" };
 
 export default function ClientContact() {
   const [form, setForm] = useState(EMPTY);
@@ -18,6 +19,12 @@ export default function ClientContact() {
   const [sending, setSending] = useState(false);
   const plane = useRef(null);
   const sentPanel = useRef(null);
+
+  // The "Hire me" and "Collaborate" links say why the visitor is here: start the subject for them
+  useEffect(() => {
+    const subject = SUBJECTS[new URLSearchParams(window.location.search).get("for")];
+    if (subject) setForm((f) => (f.subject ? f : { ...f, subject }));
+  }, []);
 
   const update = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
@@ -69,7 +76,7 @@ export default function ClientContact() {
           <p className="cmd-line"><span className="tk-prompt">❯</span>./contact.sh</p>
           <SplitHeading as="h1" text="Let's build something." />
           <p className="cmd-sub">
-            Open for projects, collaborations and friendly chats. I usually reply within 24 hours.
+            Hiring, or have something to build together? Tell me about it. I usually reply within 24 hours.
           </p>
         </div>
       </Reveal>
@@ -83,7 +90,7 @@ export default function ClientContact() {
               <span className="window-title" style={{ textAlign: "left" }}>contact.txt</span>
             </div>
             <div className="window-body contact-info">
-              <p className="status live pulse contact-avail">available for new projects</p>
+              <p className="contact-avail">Open for hire and collabs</p>
 
               <div className="info-row stagger-item" style={{ "--i": 0 }}>
                 <span className="tk-key">email</span>
@@ -177,7 +184,7 @@ export default function ClientContact() {
                   <textarea
                     value={form.message}
                     onChange={update("message")}
-                    placeholder="Hey Jesse, I'd like to collaborate on…"
+                    placeholder="Hey Jesse, here's what I have in mind…"
                     rows={7}
                     maxLength={MAX_MESSAGE}
                     required

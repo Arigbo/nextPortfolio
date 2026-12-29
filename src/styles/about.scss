@@ -46,14 +46,10 @@
   & + & { margin-top: 0.8rem; }
 }
 
-.about-open { margin: 1.9rem 0 0.9rem; font-size: 0.8rem; white-space: normal; }
-
-.fact-link {
-  color: var(--blue);
-  &:hover { text-decoration: underline; }
-}
+.about-lead .open-link { margin-bottom: 1.4rem; }
 
 .intro-actions {
+  margin-top: 1.8rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
@@ -103,7 +99,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
 
-  @media (min-width: 900px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (min-width: 900px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .about-fact {
@@ -249,8 +245,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.2rem;
-
-  .status { margin-top: 0.5rem; }
 }
 
 .chapter-dates {
@@ -259,12 +253,7 @@
   color: var(--dim);
 }
 
-.chapter-role {
-  font-weight: 700;
-  color: var(--text-bright);
-}
-
-.chapter-org { font-size: 0.95rem; }
+.chapter-org { font-weight: 600; color: var(--text-bright); }
 
 .chapter-title {
   margin-bottom: 0.9rem;
@@ -445,4 +434,24 @@
   }
 
   p { font-size: 0.88rem; color: var(--dim); }
+}
+
+/* ── Phones: the words and one row of pictures, without the small print ── */
+@media (max-width: 639px) {
+  .chapter-tools,
+  .skill .tags,
+  .skill-proof { display: none; }
+
+  .shots:not(.shots-one) {
+    display: flex;
+    margin-inline: -2rem calc((var(--page-w) - 100vw) / 2);
+    padding-inline: 2rem 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 2rem;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+    li { flex: 0 0 72%; scroll-snap-align: start; }
+  }
 }

@@ -9,31 +9,75 @@
   background: var(--bg-alt);
 }
 
-/* ── CTA window ── */
-.footer-cta {
-  margin-bottom: 3.5rem;
+/* ── Open for hire (components/HireCta.jsx) ── */
+.hire {
+  padding-bottom: clamp(4rem, 8vw, 7rem);
 }
 
-.footer-cta-body {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.footer-cta-cmd {
-  font-family: var(--mono);
+.hire-cmd {
+  margin-bottom: 1rem;
   font-size: 0.85rem;
   color: var(--dim);
-  margin-bottom: 0.5rem;
 
   .tk-prompt { margin-right: 0.4rem; }
 }
 
-.footer-cta-title {
-  font-size: clamp(1.35rem, 3vw, 2rem);
+.hire-title {
+  max-width: 12ch;
+  font-size: clamp(2.9rem, 9vw, 8rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  color: var(--text-bright);
 }
+
+.hire-ways {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+
+  @media (min-width: 760px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.hire-way {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+
+  i { font-size: 0.7em; transition: transform 0.25s var(--ease); }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--text-bright);
+    border-color: var(--text-bright);
+
+    .hire-way-title,
+    .hire-way-text { color: var(--bg); }
+    i { transform: translateX(6px); }
+  }
+}
+
+.hire-way-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text-bright);
+}
+
+.hire-way-text {
+  max-width: 42ch;
+  color: var(--text);
+}
+
+.hire-note { margin-top: 1.5rem; color: var(--dim); }
 
 /* ── Link grid ── */
 .footer-grid {
@@ -138,4 +182,10 @@
 
 .sb-hide-xs {
   @media (max-width: 420px) { display: none; }
+}
+
+/* phones: the editor-style bar keeps only the copyright and the way back up */
+@media (max-width: 639px) {
+  .status-left { display: none; }
+  .status-right { width: 100%; justify-content: space-between; }
 }

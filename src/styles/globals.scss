@@ -462,12 +462,36 @@ h1, h2, h3, h4 {
 
   &.live { color: var(--green); }
   &.wip { color: var(--yellow); }
-  &.pulse::before { animation: pulse 2.2s ease-in-out infinite; }
 }
 
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); }
-  50% { box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 0%, transparent); }
+/* "Open for hire and collabs": the big link to the #hire section */
+.open-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+
+  i { font-size: 0.8em; transition: transform 0.2s var(--ease); }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--accent);
+    color: var(--bg);
+    i { transform: translateY(3px); }
+  }
+}
+
+.fact-link {
+  color: var(--blue);
+  &:hover { text-decoration: underline; }
 }
 
 kbd,
@@ -821,12 +845,7 @@ html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
     height: 6px;
     border-radius: 50%;
     background: #3fb950;
-    animation: live-pulse 2s ease-in-out infinite;
   }
-}
-
-@keyframes live-pulse {
-  50% { opacity: 0.35; }
 }
 
 @keyframes live-badge-in {
@@ -915,4 +934,12 @@ html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
 .not-found .page-dots {
   -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000 25%, transparent 75%);
   mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000 25%, transparent 75%);
+}
+
+/* ── Phones: leave out what's only decoration or said twice ── */
+@media (max-width: 639px) {
+  .hide-phone,
+  .cmd-line,
+  .hire-cmd,
+  .about-cmd { display: none !important; }
 }

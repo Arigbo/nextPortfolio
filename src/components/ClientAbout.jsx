@@ -8,7 +8,7 @@ import SplitHeading from "@/components/SplitHeading";
 import Tilt from "@/components/Tilt";
 import { communityCategories } from "@/lib/communityData";
 import { techMap } from "@/lib/projectsData";
-import { SITE, SOCIALS, yearsExp } from "@/lib/site";
+import { SITE, SOCIALS } from "@/lib/site";
 import { openResume } from "@/lib/resume";
 import DownloadButton from "@/components/DownloadButton";
 import CopyEmail from "@/components/CopyEmail";
@@ -63,18 +63,16 @@ const skills = [
   },
 ];
 
-// My working life as a story, newest chapter first. Keep every line checkable.
+// What I've worked on, newest first. Describe the work and who it's for: no titles or rankings.
 const chapters = [
   {
-    dates: "May 2026 – present",
-    current: true,
-    role: "Technical Lead",
+    dates: "Sep 2025 – present",
     org: "Agunwami Enterprise",
     href: "https://agunwamienterprise.com",
-    title: "Asked to lead the team",
+    title: "One place for a company to work",
     story: [
-      "Eight months after I joined, the company put me in charge of its developers. Since then I've built the platform its staff work in: chat, video and voice calls, documents, e-signatures, tasks, time tracking and approvals, all in one place.",
-      "I added AI that turns a call into decisions and action items, made a text editor other React projects can use, and wrote the handbook the team works from. I'm now building Letterwell, an email platform for small businesses.",
+      "I build the app the company's staff work in: chat, video and voice calls, documents, e-signatures, tasks, time tracking and approvals. After a call, it can list the decisions and what needs doing next.",
+      "I started on its learning platform, with the course and community pages. I also work on a text editor other React projects can use, a handbook for developers, and Letterwell, an email platform for small businesses that's still being built.",
     ],
     built: [
       { name: "Company site and staff platform", image: "/work/agunwami.webp", href: "https://agunwamienterprise.com" },
@@ -84,39 +82,25 @@ const chapters = [
     tools: ["Next.js", "TypeScript", "Firebase", "LiveKit", "Claude API", "Node.js", "PostgreSQL", "Docker"],
   },
   {
-    dates: "Sep 2025 – May 2026",
-    role: "Full-Stack Developer",
-    org: "Agunwami Enterprise",
-    href: "https://agunwamienterprise.com",
-    title: "Joining Agunwami",
-    story: [
-      "I came in to work on the company's learning platform. I built its course, learning path and community pages, with light and dark themes and layouts that hold up on a phone.",
-    ],
-    tools: ["Next.js", "TypeScript", "SCSS", "Tailwind CSS"],
-  },
-  {
     dates: "2026",
-    role: "Frontend Engineer",
     org: "Omegtric Technologies",
     href: "https://www.omegtric.com/product",
     title: "Tools for institutions",
     story: [
-      "Omegtric makes SkillsBridge, a platform institutions use to manage learning and track progress. I built admin pages for it, connected them to the API and made them work on phones, in a team with code reviews and weekly stand-ups.",
+      "Omegtric makes SkillsBridge, a platform institutions use to manage learning and track progress. I built admin pages for it, connected them to the API and made them work on phones.",
     ],
     built: [{ name: "SkillsBridge", image: "/work/skillsbridge.webp", href: "https://www.omegtric.com/product" }],
     tools: ["Next.js", "TypeScript", "Tailwind CSS", "Redux Toolkit", "TanStack Query"],
   },
   {
     dates: "2023 – present",
-    role: "Solo Developer",
     org: "My own products",
-    title: "Building on my own",
+    title: "Ideas of my own",
     story: [
-      "I taught myself by building. First a portfolio in plain HTML, CSS and JavaScript, then websites for Harishi Wine and Ancients. In 2025 I moved to TypeScript and Next.js, and the ideas got bigger.",
-      "Lodger lets students find and pay for housing. CareKey lets patients choose which doctors see their records. My weather app works offline and sends alerts. I designed, built and launched each one myself.",
+      "Lodger lets students find and pay for housing. CareKey lets patients choose which doctors see their records. The weather app works offline and sends alerts.",
     ],
     built: [
-      { name: "Lodger", image: "/lodger.png", href: "/projects/lodger" },
+      { name: "Lodger", image: "/lodger-home.webp", href: "/projects/lodger" },
       { name: "CareKey", image: "/carekey.png", href: "/projects/carekey" },
       { name: "Weather App", image: "/weather-app.png", href: "/projects/weather-app" },
     ],
@@ -124,32 +108,29 @@ const chapters = [
   },
   {
     dates: "2022",
-    role: "Frontend Developer Intern",
     org: "Ububa Technology",
     href: "https://ububa.org",
-    title: "My first team",
+    title: "A company website, with a team",
     story: [
-      "Three months after opening my GitHub account I was an intern in Port Harcourt, building a real company's website with other developers. I worked on the home, about and project pages for Ralonick, a construction and oil and gas services company, and learned to ship through branches and pull requests.",
+      "I was an intern, working with other developers on the website for Ralonick, a construction and oil and gas services company. I worked on the home, about and project pages.",
     ],
     built: [{ name: "Ralonick website", image: "/ralonic.png", href: "/projects/ralonick" }],
     tools: ["Next.js", "TypeScript", "SCSS"],
   },
   {
-    dates: "9 May 2022",
+    dates: "May 2022",
     title: "Where it started",
     story: ["I opened a GitHub account and pushed my first pages, in HTML and CSS."],
     tools: ["HTML5", "CSS3"],
   },
 ];
 
-// The facts people hiring look for first
+// What someone needs to know before getting in touch
 const FACTS = [
-  { label: "now", value: "Technical Lead", note: "Agunwami Enterprise" },
-  { label: "experience", value: `${yearsExp}+ years`, note: "building since May 2022" },
-  { label: "launched solo", value: "5 products", note: "all live" },
+  { label: "open to", value: "Full-time or contract", note: "and collabs" },
+  { label: "works with", value: "Next.js and Node.js", note: "TypeScript, Firebase, PostgreSQL" },
   { label: "based in", value: "Rivers State", note: "Nigeria, working remotely" },
-  { label: "studied", value: "Computer Science", note: "B.Sc., University of Port Harcourt" },
-  { label: "community", value: "GDG Cloud", note: "Port Harcourt" },
+  { label: "studied", value: "Computer Science", note: "University of Port Harcourt" },
 ];
 
 export default function ClientAbout() {
@@ -191,29 +172,30 @@ export default function ClientAbout() {
       {/* ═══════════ INTRO ═══════════ */}
       <div className="about-hero">
         <Reveal className="about-lead">
+          <a href="#hire" className="open-link">
+            Open for hire and collabs <i className="fa-solid fa-arrow-down" aria-hidden="true" />
+          </a>
           <p className="about-cmd mono"><span className="tk-prompt">❯</span> cat about.md</p>
           <SplitHeading as="h1" text="Hi, I'm Jesse" />
           <p className="about-statement">
-            I'm a full-stack engineer. I take products from a first idea to something people can use.
+            I'm a full-stack engineer. I turn ideas into web apps people can use.
           </p>
           <p className="bio">
-            At Agunwami Enterprise I built the platform the company's staff work in, and I now lead its
-            developers. On my own, I've launched a student-housing marketplace, a health records portal
-            and a weather app that works offline.
+            I can take care of the whole app: the design, the screens, the database, sign-in, payments
+            and putting it online. Or I can join your team and help with one part of it.
           </p>
           <p className="bio">
             I learned by building real things and putting them online. That's still how I work.
           </p>
 
-          <p className="status live pulse about-open">Open for hire: full-time or contract, remote</p>
           <div className="intro-actions">
-            <Link href="/contact" className="btn btn-primary btn-lg" data-magnetic>
+            <Link href="/contact?for=hire" className="btn btn-primary btn-lg" data-magnetic>
               Hire me <i className="fa-solid fa-arrow-right" />
             </Link>
             <a href={SITE.resume} onClick={openResume} className="btn btn-lg">
               <i className="fa-solid fa-eye" /> View resume
             </a>
-            <DownloadButton className="btn btn-ghost btn-lg" label="Download" />
+            <DownloadButton className="btn btn-ghost btn-lg hide-phone" label="Download" />
           </div>
           <div className="about-contact mono">
             <CopyEmail />
@@ -247,13 +229,51 @@ export default function ClientAbout() {
         ))}
       </Reveal>
 
+      {/* ═══════════ WHAT I CAN DO ═══════════ */}
+      <section className="section" id="skills">
+        <Reveal className="cmd-head">
+          <div>
+            <p className="cmd-line"><span className="tk-prompt">❯</span>ls ./what-i-can-do</p>
+            <SplitHeading text="What I can do for you" />
+            <p className="cmd-sub">Pick one, or tell me about something else.</p>
+          </div>
+          <Link href="/contact" className="text-link">
+            Tell me what you need <i className="fa-solid fa-arrow-right" />
+          </Link>
+        </Reveal>
+
+        <div className="skill-grid">
+          {skills.map((s, i) => (
+            <Reveal key={s.title} delay={(i % 3) * 80} className="window skill">
+              <div className="window-body skill-body">
+                <h3 className="skill-title"><i className={s.icon} aria-hidden="true" /> {s.title}</h3>
+                <p className="skill-text">{s.text}</p>
+                <div className="tags">
+                  {s.tags.map((t) => <span key={t} className="tag">{t}</span>)}
+                </div>
+                {s.proof && (
+                  <p className="skill-proof mono">
+                    <span className="dim">seen in </span>
+                    {s.proof.href.startsWith("/") ? (
+                      <Link href={s.proof.href} className="fact-link">{s.proof.label}</Link>
+                    ) : (
+                      <a href={s.proof.href} target="_blank" rel="noopener noreferrer" className="fact-link">{s.proof.label}</a>
+                    )}
+                  </p>
+                )}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* ═══════════ WHERE I'VE WORKED ═══════════ */}
       <section className="section" id="experience">
         <Reveal className="cmd-head">
           <div>
             <p className="cmd-line"><span className="tk-prompt">❯</span>git log --graph --author=jesse</p>
             <SplitHeading text="Where I've worked" />
-            <p className="cmd-sub">From my first pages in 2022 to leading a team in 2026, newest first.</p>
+            <p className="cmd-sub">What I worked on at each place, newest first.</p>
           </div>
           <Link href="/projects" className="text-link">
             All my projects <i className="fa-solid fa-arrow-right" />
@@ -267,7 +287,6 @@ export default function ClientAbout() {
               <Reveal className="chapter">
                 <div className="chapter-meta">
                   <p className="chapter-dates mono">{c.dates}</p>
-                  {c.role && <p className="chapter-role">{c.role}</p>}
                   {c.org && (
                     <p className="chapter-org">
                       {c.href ? (
@@ -275,7 +294,6 @@ export default function ClientAbout() {
                       ) : c.org}
                     </p>
                   )}
-                  {c.current && <p className="status live">current role</p>}
                 </div>
 
                 <div className="chapter-body">
@@ -322,44 +340,6 @@ export default function ClientAbout() {
             </li>
           ))}
         </ol>
-      </section>
-
-      {/* ═══════════ WHAT I CAN DO ═══════════ */}
-      <section className="section" id="skills">
-        <Reveal className="cmd-head">
-          <div>
-            <p className="cmd-line"><span className="tk-prompt">❯</span>ls ./what-i-can-do</p>
-            <SplitHeading text="What I can do for you" />
-            <p className="cmd-sub">Each of these comes from a product I've built.</p>
-          </div>
-          <Link href="/contact" className="text-link">
-            Tell me what you need <i className="fa-solid fa-arrow-right" />
-          </Link>
-        </Reveal>
-
-        <div className="skill-grid">
-          {skills.map((s, i) => (
-            <Reveal key={s.title} delay={(i % 3) * 80} className="window skill">
-              <div className="window-body skill-body">
-                <h3 className="skill-title"><i className={s.icon} aria-hidden="true" /> {s.title}</h3>
-                <p className="skill-text">{s.text}</p>
-                <div className="tags">
-                  {s.tags.map((t) => <span key={t} className="tag">{t}</span>)}
-                </div>
-                {s.proof && (
-                  <p className="skill-proof mono">
-                    <span className="dim">seen in </span>
-                    {s.proof.href.startsWith("/") ? (
-                      <Link href={s.proof.href} className="fact-link">{s.proof.label}</Link>
-                    ) : (
-                      <a href={s.proof.href} target="_blank" rel="noopener noreferrer" className="fact-link">{s.proof.label}</a>
-                    )}
-                  </p>
-                )}
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </section>
 
       {/* ═══════════ COMMUNITY ═══════════ */}

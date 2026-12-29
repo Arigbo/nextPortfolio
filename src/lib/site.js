@@ -10,12 +10,7 @@ export const SITE = {
   phone: "+234 810 943 2202",
   whatsapp: "https://wa.me/2348109432202",
   resume: "/Resume.pdf",
-  startDate: "2022-05-09", // the day the GitHub account was created, when development started
-  startYear: 2022,
 };
-
-/** Full years completed since startDate (goes up each 9 May, not on 1 January) */
-export const yearsExp = Math.floor((Date.now() - Date.parse(SITE.startDate)) / (365.25 * 24 * 60 * 60 * 1000));
 
 // Nav items render as editor tabs: `file` is the tab label.
 export const NAV = [

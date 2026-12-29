@@ -52,19 +52,6 @@
   to { opacity: 1; transform: none; filter: none; }
 }
 
-.hero-kicker {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--dim);
-
-  .status { font-size: 0.78rem; font-weight: 500; }
-  .hero-kicker-sep { color: var(--faint); }
-}
-
 /* name: each word slides up out of a mask */
 .hero-title {
   margin: 1.4rem 0 1.2rem;
@@ -102,9 +89,10 @@
   font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--text-bright);
-  min-height: 2.4em;
+  line-height: 1.4;
+  min-height: 2.8em; /* always two lines, so the typing never moves the page */
 
-  @media (min-width: 640px) { min-height: 1.4em; }
+  .hero-build { @media (min-width: 640px) { display: block; } }
 }
 
 .hero-rotator {
@@ -126,31 +114,6 @@
   flex-wrap: wrap;
   gap: 0.65rem;
   margin-top: 2rem;
-}
-
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
-  gap: 1.25rem clamp(1.25rem, 5vw, 2.75rem);
-  margin-top: 2.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-
-  div { display: flex; flex-direction: column-reverse; gap: 0.15rem; }
-
-  dt {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--dim);
-  }
-
-  dd {
-    font-size: 1.6rem;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    color: var(--text-bright);
-  }
 }
 
 /* ── 3D project stack (components/HeroStack.jsx) ── */
@@ -437,31 +400,36 @@
 }
 
 /* ── Statement that lights up word by word (components/ScrollStatement.jsx) ── */
-.statement-section {
+.intro {
   display: grid;
   gap: 2.5rem;
 
   @media (min-width: 1000px) {
-    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-columns: minmax(0, 1fr) 380px;
     gap: 4rem;
     align-items: center;
   }
 }
 
-.home-photo { width: 100%; max-width: 380px; }
+.intro-more {
+  margin-top: 1.8rem;
 
-.home-photo-card {
-  display: block;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  p {
+    max-width: 54ch;
+    margin-bottom: 1.6rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
 }
 
+.home-photo { width: 100%; max-width: 380px; }
+
 .home-photo-frame {
-  display: block;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 
   img {
     display: block;
@@ -472,17 +440,29 @@
   }
 }
 
-.home-photo-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.8rem 1rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.9rem;
-  color: var(--text-bright);
+/* ── How I can help ── */
+.help {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 2.5rem;
+
+  @media (min-width: 900px) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
 }
 
-.statement-section .cmd-line {
+.help-item {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-strong);
+
+  h3 {
+    font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+    letter-spacing: -0.03em;
+  }
+
+  p { margin: 0.8rem 0 1.2rem; line-height: 1.7; color: var(--text); }
+}
+
+.intro .cmd-line {
   font-size: 0.85rem;
   color: var(--dim);
   margin-bottom: 1.5rem;
@@ -492,7 +472,7 @@
 
 .statement {
   max-width: 20ch;
-  font-size: clamp(2rem, 5.6vw, 4.4rem);
+  font-size: clamp(2rem, 4.6vw, 3.9rem);
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 1.08;
@@ -503,137 +483,141 @@
 
 .statement-word { display: inline; }
 
-/* ── Pinned 3D showcase (components/ProjectShowcase.jsx) ── */
-/* Default (phones / reduced motion): a calm stacked list */
-.showcase-slides {
+/* ── Sideways row of live projects (components/ProjectShowcase.jsx) ── */
+.showcase-arrows {
+  display: none;
+  gap: 0.6rem;
+
+  @media (min-width: 640px) { display: flex; }
+
+  .btn { width: 3rem; height: 3rem; padding: 0; }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+}
+
+.showcase-row {
+  --edge: calc((100% - var(--page-w)) / 2);
+  position: relative;
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0.5rem var(--edge) 1.5rem;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: none; /* the bounce at the ends is ours (ProjectShowcase.jsx) */
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+  cursor: grab;
+
+  &::-webkit-scrollbar { display: none; }
+  &.is-moving { scroll-snap-type: none; }
+  &.is-dragging { cursor: grabbing; user-select: none; }
+}
+
+.showcase-item {
+  --turn: 0;
+  --shift: 0px;
+  flex: 0 0 min(84vw, 37.5rem);
+  display: flex;
+  scroll-snap-align: start;
+}
+
+/* All movement happens on this inner layer: moving the item itself would also move
+   the point the browser snaps to */
+.showcase-slide {
+  display: flex;
+  width: 100%;
+  translate: var(--shift);
+}
+
+.showcase-more { flex-basis: min(70vw, 22rem); }
+
+.showcase-card {
   display: flex;
   flex-direction: column;
-  gap: clamp(3.5rem, 9vw, 6rem);
-}
-
-.showcase-slide {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
-}
-
-.showcase-screen { order: -1; }
-
-.showcase-index {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  font-size: 0.8rem;
-  color: var(--dim);
-}
-
-.showcase-cat {
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface);
   border: 1px solid var(--border);
-  font-size: 0.7rem;
+  border-radius: var(--radius);
+  transition: border-color 0.25s var(--ease);
+
+  &:hover { border-color: var(--border-strong); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: perspective(1600px) rotateY(calc(var(--turn) * -14deg)) scale(calc(1 - max(var(--turn), -1 * var(--turn)) * 0.06));
+  }
 }
 
-.showcase-title {
-  margin: 0.9rem 0 0.8rem;
-  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
-  letter-spacing: -0.045em;
+/* the row slides in from the right, one card after another */
+@media (prefers-reduced-motion: no-preference) {
+  .showcase-row:not(.is-in) .showcase-slide { opacity: 0; transform: translateX(140px); }
+
+  .showcase-slide {
+    transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
+    transition-delay: calc(var(--i) * 110ms);
+  }
 }
 
-.showcase-desc {
-  max-width: 46ch;
-  margin-bottom: 1.25rem;
-  color: var(--dim);
-  font-size: 1.02rem;
-}
-
-.showcase-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.75rem;
-}
-
-.showcase-window {
-  display: block;
-  border-color: var(--border-strong);
-}
+.showcase-screen { display: block; }
 
 .showcase-shot {
   display: block;
-  aspect-ratio: 16 / 9.5;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
+  border-bottom: 1px solid var(--border);
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-  }
+  .live-view { transition: transform 0.8s var(--ease); }
+  .showcase-screen:hover & .live-view { transform: scale(1.04); }
 }
 
-.showcase-progress { display: none; }
+.showcase-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem 1.4rem 1.35rem;
 
-/* Desktop with motion: the section pins and slides swap in 3D */
-.showcase.is-pinned {
-  .showcase-pin {
-    height: 100vh;
-    display: flex;
-    align-items: center;
-  }
-
-  .showcase-slides {
-    position: relative;
-    display: block;
-    --slide-h: min(64vh, 58rem);
-    height: var(--slide-h);
-  }
-
-  .showcase-slide {
-    position: absolute;
-    inset: 0;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    align-items: center;
-    gap: clamp(2.5rem, 5vw, 5rem);
-    perspective: 1600px;
-  }
-
-  .showcase-screen {
-    order: 0;
-    transform-style: preserve-3d;
-    will-change: transform, opacity;
-  }
-
-  /* on short, wide windows the screenshot is limited by height, not width */
-  .showcase-window {
-    width: min(100%, (var(--slide-h) - 42px) * 16 / 9.5);
-    margin-inline: auto;
-  }
-
-  .showcase-copy { will-change: transform, opacity; }
-
-  .showcase-progress {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-    margin-top: clamp(2rem, 4vh, 3rem);
-  }
+  h3 { font-size: 1.35rem; letter-spacing: -0.03em; }
+  p { margin: 0.35rem 0 0.9rem; color: var(--text); }
 }
 
-.showcase-bar {
-  position: relative;
-  padding-top: 0.8rem;
-  border-top: 2px solid var(--border);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--faint);
-  transition: color 0.4s, border-color 0.4s;
+.showcase-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.showcase-how { color: var(--dim); &:hover { color: var(--text-bright); } }
 
-  span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.showcase-more .showcase-card {
+  justify-content: flex-end;
+  gap: 0.8rem;
+  padding: 1.6rem;
 
-  &.is-active {
-    border-color: var(--text-bright);
-    color: var(--text-bright);
-  }
+  i { font-size: 0.75em; transition: transform 0.25s var(--ease); }
+  &:hover i { transform: translateX(8px); }
+}
+
+.showcase-more-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--text-bright);
+}
+
+.showcase-more-text { color: var(--text); }
+
+.showcase-progress {
+  height: 2px;
+  background: linear-gradient(var(--text-bright), var(--text-bright)) left / calc(12% + var(--progress, 0) * 88%) 100% no-repeat var(--border);
+}
+
+/* ── Phones: one message at a time ── */
+@media (max-width: 639px) {
+  /* the project row further down shows the same sites, bigger */
+  .hero-visual { display: none; }
+  .hero { min-height: auto; padding-bottom: 1rem; }
+  .hero-actions .btn { flex: 1; }
+  .intro { gap: 2rem; }
+  .home-photo { max-width: none; }
+  .home-photo-frame { aspect-ratio: 1; }
+  .showcase-screen .window-bar { display: none; }
 }
