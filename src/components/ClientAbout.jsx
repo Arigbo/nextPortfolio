@@ -25,10 +25,12 @@ const communities = [
 ];
 
 const timelineEvents = [
+  { year: "2022", title: "Started Developing", desc: "Joined GitHub on 9 May 2022 and pushed my first repositories, starting with HTML and CSS." },
   { year: "2022", title: "First Production App", desc: "Shipped my first real-world full-stack application — a school management system handling 400+ students." },
   { year: "2023", title: "Firebase & Cloud", desc: "Dived deep into Firebase ecosystem — Firestore, Auth, Cloud Functions — building SaaS dashboards for clients." },
   { year: "2024", title: "Open Source & Payments", desc: "Contributed to open source, integrated Stripe and Paystack pipelines, adopted Redis caching for high-traffic APIs." },
-  { year: "2025", title: "Senior Engineer", desc: "Leading architecture decisions, mentoring junior devs, and delivering large-scale platforms for startups." },
+  { year: "2025", title: "TypeScript & Next.js", desc: "Started Lodger, a student-housing marketplace, and built Evolve, Quick Drivers Card and an installable weather app." },
+  { year: "2026", title: "Technical Lead", desc: "Leading Agunwami Enterprise's staff platform and its email product, and mentoring three engineers." },
 ];
 
 const toolkit = [
@@ -39,7 +41,37 @@ const toolkit = [
 
 const SOCIAL_ICONS = { x: "fa-brands fa-x-twitter", linkedin: "fa-brands fa-linkedin-in", facebook: "fa-brands fa-facebook-f", whatsapp: "fa-brands fa-whatsapp", instagram: "fa-brands fa-instagram", discord: "fa-brands fa-discord", telegram: "fa-brands fa-telegram" };
 
+// Where I've worked, newest first. Keep every line checkable.
+const experience = [
+  {
+    role: "Technical Lead",
+    org: "Agunwami Enterprise",
+    href: "https://agunwamienterprise.com",
+    dates: "2026 – present",
+    current: true,
+    points: [
+      "Built most of the company's staff platform: chat, video and voice calls, documents, e-signatures, tasks and approvals. I wrote 186 of its 194 merged pull requests.",
+      "Added AI features on the Claude API: call notes with decisions and action items, and marking of training work against a rubric.",
+      "Lead Letterwell, an email platform in development, and wrote its API and send worker.",
+      "Mentor three engineers, review the team's pull requests and wrote its engineering handbook.",
+    ],
+    tags: ["next.js", "typescript", "firebase", "livekit", "hono", "postgres"],
+  },
+  {
+    role: "Full-Stack Developer",
+    org: "Independent and client work",
+    dates: "2022 – present",
+    points: [
+      "Shipped six web products to production, including platforms with separate portals and permissions for each type of user.",
+      "Built APIs with Node.js and connected payments, maps, email and push notifications.",
+    ],
+    tags: ["react", "next.js", "node.js", "stripe", "mongodb"],
+  },
+];
+
 const FACTS = [
+  { key: "status", value: "open for hire" },
+  { key: "currently", value: "Technical Lead, Agunwami Enterprise" },
   { key: "location", value: SITE.location },
   { key: "experience", value: `${yearsExp}+ years` },
   { key: "education", value: "B.S. Computer Science" },
@@ -92,8 +124,9 @@ export default function ClientAbout() {
           <p className="cmd-line"><span className="tk-prompt">❯</span>cat about.md</p>
           <SplitHeading as="h1" text="About me" />
           <p className="cmd-sub">
-            {SITE.role} · Cloud Architect · Community Builder — {yearsExp}+ years crafting scalable systems.
+            Full-stack engineer and technical lead with {yearsExp}+ years of building web products end to end.
           </p>
+          <p className="status live pulse about-open">Open for hire: full-time or contract, remote</p>
         </div>
       </Reveal>
 
@@ -106,11 +139,17 @@ export default function ClientAbout() {
           <div className="window-body">
             <h2 className="md-h"><span className="md-hash">##</span> whoami</h2>
             <p className="bio">
-              I am a passionate and results-driven full-stack software developer dedicated to crafting
-              exceptional user experiences and robust, scalable backend systems. With a background in
-              computer science, I've spent the last {yearsExp} years building and maintaining web
-              applications for both startups and established companies — focusing on clean architecture,
-              performance optimisation, and seamless UX.
+              I'm a full-stack engineer who takes products from a first idea to something people use
+              every day: the data model, the access rules, the API and the interface.
+            </p>
+            <p className="bio">
+              Right now I'm Technical Lead at Agunwami Enterprise, where I built most of the staff
+              platform: chat, video calls, documents, approvals and AI call notes in one place. I also
+              mentor three engineers and wrote the team's engineering handbook.
+            </p>
+            <p className="bio bio-hire">
+              I'm open for hire. If you need someone who can own a feature from the database to the
+              last pixel, and keep it working after launch, let's talk.
             </p>
 
             <h2 className="md-h"><span className="md-hash">##</span> facts</h2>
@@ -132,11 +171,13 @@ export default function ClientAbout() {
             </dl>
 
             <div className="intro-actions">
-              <DownloadButton className="btn btn-primary" />
+              <Link href="/contact" className="btn btn-primary" data-magnetic>
+                Hire me <i className="fa-solid fa-arrow-right" />
+              </Link>
+              <DownloadButton className="btn" />
               <a href={SITE.resume} onClick={openResume} className="btn">
                 <i className="fa-solid fa-eye" /> Preview
               </a>
-              <Link href="/contact" className="btn">Get in touch</Link>
             </div>
           </div>
         </Reveal>
@@ -158,6 +199,46 @@ export default function ClientAbout() {
         </Reveal>
       </div>
 
+      {/* ═══════════ EXPERIENCE ═══════════ */}
+      <section className="section" id="experience">
+        <Reveal className="cmd-head">
+          <div>
+            <p className="cmd-line"><span className="tk-prompt">❯</span>cat experience.log</p>
+            <SplitHeading text="Where I've worked" />
+          </div>
+          <Link href="/projects" className="text-link">
+            See the projects <i className="fa-solid fa-arrow-right" />
+          </Link>
+        </Reveal>
+
+        <Reveal className="window">
+          <ol className="window-body exp">
+            {experience.map((job) => (
+              <li key={job.org} className="exp-item">
+                <div className="exp-head">
+                  <p className="exp-dates mono">{job.dates}</p>
+                  {job.current && <p className="status live">current role</p>}
+                </div>
+                <div>
+                  <h3 className="exp-role">{job.role}</h3>
+                  <p className="exp-org">
+                    {job.href ? (
+                      <a href={job.href} target="_blank" rel="noopener noreferrer" className="fact-link">{job.org}</a>
+                    ) : job.org}
+                  </p>
+                  <ul className="exp-points">
+                    {job.points.map((pt) => <li key={pt}>{pt}</li>)}
+                  </ul>
+                  <div className="tags">
+                    {job.tags.map((t) => <span key={t} className="tag">{t}</span>)}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+      </section>
+
       {/* ═══════════ JOURNEY ═══════════ */}
       <section className="section" id="journey">
         <Reveal className="cmd-head">
@@ -170,7 +251,7 @@ export default function ClientAbout() {
         <Reveal className="window">
           <ol className="window-body graph" ref={graph}>
             {timelineEvents.map((ev, i) => (
-              <li key={ev.year} className="graph-item stagger-item" style={{ "--i": i }}>
+              <li key={ev.title} className="graph-item stagger-item" style={{ "--i": i }}>
                 <span className="graph-node" aria-hidden="true" />
                 <p className="graph-head mono">
                   <span className="tk-str" data-decode>{shortHash(ev.year, i)}</span>{" "}

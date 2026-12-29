@@ -18,6 +18,53 @@
   color: var(--text);
 }
 
+.bio + .bio { margin-top: -0.75rem; }
+.bio-hire { color: var(--text-bright); font-weight: 500; }
+
+.about-open { margin-top: 1rem; font-size: 0.8rem; white-space: normal; }
+
+/* ── Experience ── */
+.exp { list-style: none; }
+
+.exp-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem 2.5rem;
+  padding-block: 1.75rem;
+
+  &:first-child { padding-top: 0.25rem; }
+  &:last-child { padding-bottom: 0.25rem; }
+  & + & { border-top: 1px solid var(--border); }
+
+  @media (min-width: 900px) { grid-template-columns: 12rem minmax(0, 1fr); }
+}
+
+.exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+
+  @media (min-width: 900px) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 0.25rem;
+  }
+}
+
+.exp-dates { font-size: 0.82rem; color: var(--dim); }
+.exp-role { font-size: 1.2rem; }
+.exp-org { margin-top: 0.2rem; color: var(--dim); }
+
+.exp-points {
+  max-width: 75ch;
+  margin: 0.9rem 0 1.1rem;
+  padding-left: 1.1rem;
+
+  li { margin-bottom: 0.45rem; }
+  li::marker { color: var(--accent); }
+}
+
 .facts {
   display: grid;
   gap: 0.45rem;
