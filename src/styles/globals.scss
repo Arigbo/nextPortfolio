@@ -823,36 +823,6 @@ html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
   .live-view.is-loaded & { opacity: 1; }
 }
 
-.live-badge {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.5rem;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.62);
-  color: #fff;
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  animation: live-badge-in 0.4s var(--ease) backwards;
-
-  i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #3fb950;
-  }
-}
-
-@keyframes live-badge-in {
-  from { opacity: 0; transform: translateY(-4px); }
-}
-
-
 /* ── Cursor spotlight on windows and panels (components/WindowSpotlight.jsx) ── */
 @media (hover: hover) and (pointer: fine) {
   .window,
