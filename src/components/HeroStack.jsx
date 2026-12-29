@@ -148,7 +148,7 @@ export default function HeroStack({ projects }) {
                   <LivePreview
                     project={p}
                     live={isFront}
-                    sizes="(min-width: 1000px) 460px, 70vw"
+                    sizes="(min-width: 1500px) 30vw, (min-width: 1000px) 460px, 70vw"
                     priority={i === 0}
                   />
                 </span>

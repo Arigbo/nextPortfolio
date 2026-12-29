@@ -92,7 +92,7 @@ function MasonryImage({ photo, index, onOpen }) {
           alt={photo.caption}
           width={photo.width}
           height={photo.height}
-          sizes="(min-width: 900px) 380px, (min-width: 560px) 50vw, 100vw"
+          sizes="(min-width: 1800px) 21vw, (min-width: 1360px) 28vw, (min-width: 900px) 380px, (min-width: 560px) 50vw, 100vw"
           className="masonry-img"
           // Kept in the layout (not display:none) while pending — hidden lazy images never start loading
           style={isPending ? { position: "absolute", inset: 0, height: "100%", objectFit: "cover", opacity: 0 } : undefined}

@@ -67,6 +67,13 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
+
+  /* smallest phones: tighten so the menu button stays inside the page edge */
+  @media (max-width: 359px) {
+    gap: 0.5rem;
+    .brand { gap: 0.45rem; font-size: 0.78rem; }
+    .header-actions { gap: 0.35rem; }
+  }
 }
 
 .tone-blue { color: var(--blue); }
@@ -87,8 +94,8 @@
   flex-shrink: 0;
 
   .logo-svg {
-    width: 26px;
-    height: 26px;
+    width: 1.625rem;
+    height: 1.625rem;
     color: var(--accent);
     transition: transform 0.6s var(--ease);
   }
@@ -184,7 +191,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  height: 36px;
+  height: 2.25rem;
   padding: 0 0.5rem 0 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -198,8 +205,9 @@
 
   .search-trigger-text { min-width: 4.5rem; text-align: left; }
 
-  @media (max-width: 640px) {
-    width: 36px;
+  /* icon only on phones, and again where the tabs first appear and space is tight */
+  @media (max-width: 640px), (min-width: 900px) and (max-width: 1039px) {
+    width: 2.25rem;
     padding: 0;
     justify-content: center;
     .search-trigger-text,
@@ -208,8 +216,8 @@
 }
 
 .icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   display: inline-grid;
   place-items: center;
   border: 1px solid var(--border);

@@ -137,7 +137,7 @@ export default async function ProjectDetailsPage({ params }) {
                 <LivePreview
                   project={project}
                   alt={`${project.title} screenshot`}
-                  sizes="(min-width: 1180px) 1140px, 100vw"
+                  sizes="(min-width: 1360px) 84vw, (min-width: 1180px) 1140px, 100vw"
                   priority
                 />
                 {project.link && (

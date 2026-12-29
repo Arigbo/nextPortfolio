@@ -25,7 +25,7 @@
 }
 
 .hero {
-  min-height: min(860px, 100svh);
+  min-height: min(53.75rem, 100svh);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
@@ -72,13 +72,17 @@
   font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 0.95;
+
+  /* wide screens: as big as fits on one line beside the 3D stack */
+  @media (min-width: 1500px) { font-size: min(6.8vw, 184px); }
 }
 
 .hero-word-mask {
   display: inline-block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  /* room for descenders, and for the last letter that tight tracking pulls past the edge */
+  padding: 0 0.06em 0.08em 0;
+  margin: 0 -0.06em -0.08em 0;
   vertical-align: top;
 }
 
@@ -112,7 +116,7 @@
 
 .hero-desc {
   margin-top: 1rem;
-  max-width: 540px;
+  max-width: 33.75rem;
   font-size: 1.05rem;
   color: var(--dim);
 }
@@ -169,11 +173,13 @@
   --spread: 0; /* 0 → 1 as you scroll out of the hero (ClientHome) */
   position: relative;
   width: 100%;
-  height: clamp(320px, 42vw, 480px);
+  /* grows with the screen, but never taller than a short, wide window can show */
+  --stack-h: clamp(320px, 42vw, max(480px, min(30vw, 62svh)));
+  height: var(--stack-h);
   perspective: 1500px;
   perspective-origin: 50% 40%;
 
-  @media (max-width: 999px) { height: clamp(260px, 72vw, 420px); }
+  @media (max-width: 999px) { --stack-h: clamp(260px, 72vw, 490px); }
 }
 
 .stack3d-scene {
@@ -207,7 +213,7 @@
   position: absolute;
   top: calc(2% + var(--i) * 12%);
   left: calc(2% + var(--i) * 8%);
-  width: min(72%, 440px);
+  width: min(72%, max(440px, var(--stack-h) * 0.95));
   display: flex;
   flex-direction: column;
   border-radius: 12px;
@@ -353,6 +359,8 @@
 .stack3d-caption {
   font-size: 0.72rem;
   margin-top: -0.25rem;
+
+  @media (min-width: 1500px) { margin-top: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -529,12 +537,11 @@
     align-items: center;
   }
 
-  .showcase-inner { width: min(1140px, 100% - 32px); }
-
   .showcase-slides {
     position: relative;
     display: block;
-    height: min(64vh, 580px);
+    --slide-h: min(64vh, 58rem);
+    height: var(--slide-h);
   }
 
   .showcase-slide {
@@ -550,6 +557,12 @@
     order: 0;
     transform-style: preserve-3d;
     will-change: transform, opacity;
+  }
+
+  /* on short, wide windows the screenshot is limited by height, not width */
+  .showcase-window {
+    width: min(100%, (var(--slide-h) - 42px) * 16 / 9.5);
+    margin-inline: auto;
   }
 
   .showcase-copy { will-change: transform, opacity; }

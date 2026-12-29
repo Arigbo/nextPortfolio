@@ -65,7 +65,7 @@ export default function LivePreview({ project, live = true, sizes, priority = fa
   const showFrame = canFrame && ready && scale > 0;
 
   return (
-    <span className={`live ${showFrame && loaded ? "is-loaded" : ""}`} ref={box}>
+    <span className={`live-view ${showFrame && loaded ? "is-loaded" : ""}`} ref={box}>
       {project.imageUrl && (
         <Image
           className="live-shot"

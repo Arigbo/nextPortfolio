@@ -26,8 +26,8 @@
 /* the window grows out of the button that opened it */
 .resume-window {
   position: relative;
-  width: min(820px, 100%);
-  height: min(100%, 1100px);
+  width: min(max(820px, 46vw), 1100px, 100%);
+  height: min(100%, 1500px);
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border-strong);
@@ -132,7 +132,7 @@
   position: relative;
   flex-shrink: 0; /* full pages; the column scrolls */
   width: 100%;
-  max-width: 760px;
+  max-width: 1000px;
   border-radius: 4px;
   background: #fff;
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 24px 50px -24px rgba(0, 0, 0, 0.55);

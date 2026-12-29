@@ -117,7 +117,7 @@ export default function ProjectShowcase({ projects }) {
                         alt={`${p.title} screenshot`}
                         width={p.imageSize.width}
                         height={p.imageSize.height}
-                        sizes="(min-width: 900px) 640px, 100vw"
+                        sizes="(min-width: 1360px) 48vw, (min-width: 900px) 640px, 100vw"
                       />
                     </span>
                   </Tilt>
