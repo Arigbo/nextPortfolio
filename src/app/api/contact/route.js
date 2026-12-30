@@ -5,9 +5,9 @@ import { SITE } from "@/lib/site";
 const FROM = "Portfolio <onboarding@resend.dev>";
 const MAX_BODY = 20_000;
 
-// A few messages per visitor every ten minutes. Kept in memory, so it's a brake on spam, not a wall.
+// A few tries per visitor every ten minutes (the form retries by itself when it gets no answer). Kept in memory, so it's a brake on spam, not a wall.
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
+const MAX_PER_WINDOW = 8;
 const recent = new Map();
 
 function tooMany(ip) {
@@ -29,7 +29,11 @@ function sameSite(request) {
   }
 }
 
-/** Emails a contact-form message to me. Only answers 200 once the email service has accepted it. */
+/**
+ * Emails a contact-form message to me. Only answers 200 once the email service has accepted it,
+ * and 504 when that isn't known. The form sends each message with its own `id`, so trying the
+ * same message again (within 24 hours) never delivers it twice.
+ */
 export async function POST(request) {
   if (!sameSite(request)) return fail(403, "forbidden");
 
@@ -56,6 +60,7 @@ export async function POST(request) {
 
   const { email, phone } = readReply(values.reply);
   const topic = topicLabel(values.topic);
+  const id = /^[\w-]{8,64}$/.test(input.id) ? input.id : null;
   const text = [
     values.message,
     "",
@@ -74,7 +79,11 @@ export async function POST(request) {
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+        ...(id && { "Idempotency-Key": `contact/${id}` }),
+      },
       body: JSON.stringify({
         from: FROM,
         to: [SITE.email],
@@ -87,8 +96,10 @@ export async function POST(request) {
     if (res.ok) return Response.json({ sent: true });
     // The reason only, never the visitor's message
     console.error("Contact email refused", res.status, (await res.text()).slice(0, 300));
+    // 409: the first try of this message is still going through. 5xx: their side broke midway.
+    return res.status === 409 || res.status >= 500 ? fail(504, "unconfirmed") : fail(502, "not-sent");
   } catch (error) {
-    console.error("Contact email failed", error?.name);
+    console.error("Contact email unconfirmed", error?.name);
+    return fail(504, "unconfirmed");
   }
-  return fail(502, "not-sent");
 }

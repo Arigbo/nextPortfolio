@@ -9,7 +9,44 @@ import { SITE } from "@/lib/site";
 const EMPTY = { topic: "", about: "", message: "", name: "", reply: "" };
 const DRAFT = "contact-draft";
 const COUNT_FROM = LIMITS.message - 500; // the counter only matters near the limit
+const TRIES = 3;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const newId = () => crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * Post the message, trying again when no clear answer comes back: the reply can get lost after
+ * the message has gone. The `id` stops a repeat from arriving twice. Returns "sent", "refused",
+ * "too-many", "offline" or "unsure".
+ */
+async function deliver(message) {
+  let unsure = false;
+  for (let i = 0; i < TRIES; i++) {
+    if (i) await wait(1500 * i);
+    if (navigator.onLine === false) return unsure ? "unsure" : "offline";
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(message),
+        signal: AbortSignal.timeout(12_000),
+      });
+      if (res.ok) return "sent";
+      if (res.status < 500 || res.status === 502 || res.status === 503) {
+        return unsure ? "unsure" : res.status === 429 ? "too-many" : "refused";
+      }
+    } catch {}
+    unsure = true;
+  }
+  return "unsure";
+}
+
+const REASONS = {
+  "too-many": "That's several messages in a few minutes, so this one wasn't sent.",
+  offline: "You seem to be offline, so this wasn't sent.",
+  refused: "Something went wrong on my side, so this wasn't sent.",
+  unsure: "I couldn't confirm that this reached me.",
+};
 
 /** What gets typed for them when they continue in WhatsApp or their email app */
 const written = ({ message, name, about }) =>
@@ -39,6 +76,7 @@ export default function ContactForm({ direct }) {
   const plane = useRef(null);
   const panel = useRef(null);
   const trap = useRef(null);
+  const outgoing = useRef({ text: "", id: "" }); // the same words keep the same id, however often they're sent
 
   // Pick up an unfinished message, then what the link that led here says it's about
   useEffect(() => {
@@ -91,30 +129,17 @@ export default function ContactForm({ direct }) {
   const send = async () => {
     if (status === "sending" || !ready(["message", "name", "reply"])) return;
     setStatus("sending");
-    let answer = 0;
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, leave_empty: trap.current?.value ?? "" }),
-        signal: AbortSignal.timeout(15_000),
-      });
-      answer = res.status;
-      if (res.ok) {
-        // The plane leaves only once the message really has
-        if (plane.current && !reduced()) {
-          await gsap.to(plane.current, { x: 120, y: -70, rotate: -16, opacity: 0, duration: 0.45, ease: "power2.in" });
-        }
-        return setStatus("sent");
+    const text = JSON.stringify(form);
+    if (outgoing.current.text !== text) outgoing.current = { text, id: newId() };
+    const result = await deliver({ ...form, id: outgoing.current.id, leave_empty: trap.current?.value ?? "" });
+    if (result === "sent") {
+      // The plane leaves only once the message really has
+      if (plane.current && !reduced()) {
+        await gsap.to(plane.current, { x: 120, y: -70, rotate: -16, opacity: 0, duration: 0.45, ease: "power2.in" });
       }
-    } catch {}
-    setReason(
-      answer === 429
-        ? "That's several messages in a few minutes, so this one wasn't sent."
-        : navigator.onLine === false
-          ? "You seem to be offline, so this wasn't sent."
-          : "Something went wrong on my side, so this wasn't sent.",
-    );
+      return setStatus("sent");
+    }
+    setReason(result);
     setStatus("failed");
   };
 
@@ -232,7 +257,10 @@ export default function ContactForm({ direct }) {
 
       {status === "failed" && (
         <div className="ask-notice is-bad" ref={panel} tabIndex={-1} role="alert">
-          <p><strong>{reason}</strong> Your message is still here. Try again, or send it another way:</p>
+          <p>
+            <strong>{REASONS[reason]}</strong> Your message is still here.{" "}
+            {reason === "unsure" ? "It's safe to try again: I won't get it twice. Or send it another way:" : "Try again, or send it another way:"}
+          </p>
           <div className="ask-actions">
             <a href={whatsappLink(form)} target="_blank" rel="noopener noreferrer" className="btn btn-sm">
               <i className="fa-brands fa-whatsapp" aria-hidden="true" /> Send on WhatsApp
