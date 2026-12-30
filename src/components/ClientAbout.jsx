@@ -237,7 +237,7 @@ export default function ClientAbout() {
             <SplitHeading text="What I can do for you" />
             <p className="cmd-sub">Pick one, or tell me about something else.</p>
           </div>
-          <Link href="/contact" className="text-link">
+          <Link href="/contact?for=project" className="text-link">
             Tell me what you need <i className="fa-solid fa-arrow-right" />
           </Link>
         </Reveal>

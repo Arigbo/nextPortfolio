@@ -13,6 +13,7 @@ export default function Header() {
   const { theme, toggleTheme, openPalette } = useSite();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [past, setPast] = useState(false); // beyond the first screen, where pages have their own "Hire me"
   const [isMac, setIsMac] = useState(false);
   const progress = useRef(null);
   const tabs = useRef(null);
@@ -43,6 +44,7 @@ export default function Header() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
+      setPast(window.scrollY > 480);
       // reading-progress line under the header
       const max = document.documentElement.scrollHeight - innerHeight;
       if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
@@ -63,7 +65,7 @@ export default function Header() {
   const themeLabel = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
 
   return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${menuOpen ? "menu-open" : ""}`}>
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${menuOpen ? "menu-open" : ""} ${past && pathname !== "/contact" ? "has-hire" : ""}`}>
       <span className="scroll-progress" ref={progress} aria-hidden="true" />
       <div className="header-inner container">
         <Link href="/" className="brand" aria-label={`${SITE.name} — home`}>
@@ -93,6 +95,10 @@ export default function Header() {
         </nav>
 
         <div className="header-actions">
+          {pathname !== "/contact" && (
+            <Link href="/contact?for=hire" className="btn btn-primary btn-sm header-hire">Hire me</Link>
+          )}
+
           <button className="search-trigger" onClick={openPalette} aria-label="Open command palette">
             <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
             <span className="search-trigger-text">Search…</span>
@@ -137,7 +143,7 @@ export default function Header() {
               <i className="fa-solid fa-magnifying-glass" /> Search
             </button>
             <Link href="/contact" className="btn btn-primary" tabIndex={menuOpen ? 0 : -1}>
-              Let's talk <i className="fa-solid fa-arrow-right" />
+              Message me <i className="fa-solid fa-arrow-right" />
             </Link>
           </div>
         </div>

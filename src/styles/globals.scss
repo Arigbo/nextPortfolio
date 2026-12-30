@@ -406,6 +406,31 @@ h1, h2, h3, h4 {
   }
 }
 
+/* the email address with its copy button (components/CopyEmail.jsx) */
+.copy-email {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.75rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--dim);
+  font: inherit;
+  font-size: 0.72rem;
+  transition: color 0.2s, border-color 0.2s;
+
+  &:hover { color: var(--accent); border-color: var(--accent-line); }
+}
+
 .text-link {
   font-family: var(--mono);
   font-size: 0.85rem;

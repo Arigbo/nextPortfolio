@@ -104,6 +104,9 @@ export default async function ProjectDetailsPage({ params }) {
               <i className="fa-solid fa-arrow-up-right-from-square" /> Visit live site
             </a>
           )}
+          <Link href={`/contact?for=project&about=${slug}`} className="btn">
+            Want something like this? <i className="fa-solid fa-arrow-right" />
+          </Link>
           {project.github && (
             <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn">
               <i className="fa-brands fa-github" /> Source code

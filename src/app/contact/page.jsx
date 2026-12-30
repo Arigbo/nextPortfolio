@@ -9,5 +9,6 @@ export const metadata = pageMetadata({
 });
 
 export default function ContactPage() {
-  return <ClientContact />;
+  // Read when the site is built, so adding the key on Vercel needs a redeploy to take effect
+  return <ClientContact direct={Boolean(process.env.RESEND_API_KEY)} />;
 }
