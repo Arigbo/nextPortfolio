@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { Context } from "@/components/context";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -59,6 +60,8 @@ export default function ClientLayoutWrapper({ children }) {
         <WindowSpotlight />
         <Cursor />
       </Context.Provider>
+      {/* Counts visits, without cookies. Read them in the project's Analytics tab on Vercel. */}
+      <Analytics />
     </body>
   );
 }
