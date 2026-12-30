@@ -12,6 +12,10 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: 
 // Older visits may have stored one of the retired colour themes — those fall back to the system setting.
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})()`;
 
+// The icons come from another host. Added from a script, they never hold the page up: as a plain
+// <link>, a slow or unreachable host left the whole site blank until it answered.
+const iconScript = `(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css";l.crossOrigin="anonymous";l.referrerPolicy="no-referrer";document.head.appendChild(l)})()`;
+
 const description =
   "Portfolio of Arigbo Jesse, a full-stack software engineer in Rivers State, Nigeria, building web apps with Next.js, React, TypeScript, Firebase and Stripe.";
 
@@ -53,12 +57,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${mono.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
+        <script dangerouslySetInnerHTML={{ __html: iconScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdScript(siteJsonLd()) }}

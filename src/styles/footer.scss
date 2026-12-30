@@ -77,6 +77,14 @@
   color: var(--text);
 }
 
+.hire-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+  margin-top: 1.5rem;
+}
+
 .hire-note { margin-top: 1.5rem; color: var(--dim); }
 
 /* ── Link grid ── */

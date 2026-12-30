@@ -46,7 +46,7 @@ const HELP = [
     title: "Make it easier to use",
     text: "Clearer pages that load well and work on phones, tablets and big screens, in light or dark.",
     link: "Tell me what's not working",
-    href: "/contact?for=hire",
+    href: "/contact?for=project",
   },
 ];
 

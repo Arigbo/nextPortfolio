@@ -187,6 +187,19 @@
   @media (min-width: 900px) { margin-left: 0; }
 }
 
+/* keeps its place while hidden, so nothing shifts when it fades in */
+.btn.header-hire {
+  height: 2.25rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0.25s, box-shadow 0.25s;
+
+  .has-hire & { opacity: 1; visibility: visible; }
+
+  /* no room where the tabs first appear; the Contact tab is right there */
+  @media (min-width: 900px) and (max-width: 1099px) { display: none; }
+}
+
 .search-trigger {
   display: inline-flex;
   align-items: center;
@@ -228,6 +241,17 @@
 
   &:hover { border-color: var(--accent-line); color: var(--accent); }
   &:active { transform: scale(0.94); }
+}
+
+/* on phones, search lives in the menu so "Hire me" has room */
+@media (max-width: 639px) {
+  .header-actions .search-trigger,
+  .site-header:not(.has-hire) .header-hire { display: none; }
+}
+
+/* small phones: the logo stands in for the name while the button is there */
+@media (max-width: 399px) {
+  .has-hire .brand-path { display: none; }
 }
 
 .menu-btn {

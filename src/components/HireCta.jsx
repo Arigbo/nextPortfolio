@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import ProximityText from "@/components/ProximityText";
+import CopyEmail from "@/components/CopyEmail";
 import { SITE } from "@/lib/site";
 import { openResume } from "@/lib/resume";
 
@@ -36,6 +37,13 @@ export default function HireCta() {
             <span className="hire-way-text">{w.text}</span>
           </Link>
         ))}
+      </div>
+
+      <div className="hire-now">
+        <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-lg">
+          <i className="fa-brands fa-whatsapp" aria-hidden="true" /> Message me on WhatsApp
+        </a>
+        <CopyEmail />
       </div>
 
       <p className="hire-note">
