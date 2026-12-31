@@ -94,10 +94,10 @@ const chapters = [
   },
   {
     dates: "2023 – present",
-    org: "My own products",
-    title: "Ideas of my own",
+    org: "Web apps",
+    title: "Apps you can open and try",
     story: [
-      "Lodger lets students find and pay for housing. CareKey lets patients choose which doctors see their records. The weather app works offline and sends alerts.",
+      "I built Lodger, where students find and pay for housing, and a weather app that works offline and sends alerts. I'm also building CareKey, where patients choose which doctors see their records.",
     ],
     built: [
       { name: "Lodger", image: "/lodger-home.webp", href: "/projects/lodger" },
@@ -182,7 +182,7 @@ export default function ClientAbout() {
           </p>
           <p className="bio">
             I can take care of the whole app: the design, the screens, the database, sign-in, payments
-            and putting it online. Or I can join your team and help with one part of it.
+            and putting it online. I also love to collaborate.
           </p>
           <p className="bio">
             I learned by building real things and putting them online. That's still how I work.

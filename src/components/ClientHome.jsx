@@ -265,7 +265,7 @@ export default function ClientHome() {
           <Reveal className="intro-more">
             <p>
               I'm a full-stack engineer in Rivers State, Nigeria, working remotely. I can take care of the
-              whole app, or join your team and help with one part of it.
+              whole app, and I also love to collaborate.
             </p>
             <Link href="/about" className="btn btn-lg">
               More about me <i className="fa-solid fa-arrow-right" aria-hidden="true" />
