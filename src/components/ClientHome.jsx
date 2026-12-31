@@ -23,7 +23,7 @@ const HERO_STACK = ["evolve", "quickdriverscard", "carekey", "lodger"];
 // The projects in the home page row, best first. Prefer ones whose site allows a live preview
 const PICKS = [
   ["lodger", "Students find, book and pay for housing near campus. Landlords manage leases, tenants and payouts."],
-  ["quickdriverscard", "Driver ID cards with a QR code. Scan one to check the driver and their vehicle documents."],
+  ["quickdriverscard", "Driver ID cards with a QR code you scan to check vehicle documents. I'm still working on this one."],
   ["evolve", "Tech courses for beginners. Read a lesson, pass a short test, then build something."],
   ["ralonick", "The website of a Nigerian construction and oil and gas services company."],
 ];
