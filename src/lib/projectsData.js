@@ -221,11 +221,11 @@ export const allProjects = [
     slug: "quickdriverscard",
     title: "Quick Drivers Card",
     shortTitle: "Quick Drivers Card",
-    description: "Printable driver ID cards with QR codes: anyone can scan a card to verify the driver and see the live status and history of their vehicle documents.",
+    description: "Printable driver ID cards with QR codes: scan a card to see whether the driver's vehicle documents are valid. I'm still working on this. The demo cards open on any phone, and cards for new drivers are next.",
     features: [
       "Dashboard for registering drivers and their vehicles",
       "Printable ID cards with QR codes, exportable as an image or PDF",
-      "Public driver record that each card's QR code opens, showing whether documents are valid, expiring or expired",
+      "Driver record that a card's QR code opens, showing whether documents are valid, expiring or expired (demo cards for now)",
       "Driver document uploads with a document history",
       "Animated landing page with Framer Motion and smooth scrolling (Lenis)"
     ],
